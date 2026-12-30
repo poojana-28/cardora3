@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,17 +16,78 @@
             android:id="@+id/quizHeader"
             layout="@layout/view_section_header" />
 
-        <TextView
-            android:id="@+id/tvQuizScore"
-            android:layout_width="wrap_content"
+        <!-- Difficulty Filter Chips -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupDifficulty"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:background="@drawable/bg_pill_badge"
-            android:paddingHorizontal="@dimen/spacing_md"
-            android:paddingVertical="@dimen/spacing_xs"
-            android:textAppearance="?attr/textAppearanceLabelLarge"
-            android:textColor="@color/md_theme_light_onTertiaryContainer"
-            tools:text="Score: 0 / 0" />
+            android:layout_marginTop="@dimen/spacing_sm"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDiffAll"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/category_all" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDiffEasy"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_difficulty_easy" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDiffMedium"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_difficulty_medium" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDiffHard"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_difficulty_hard" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvQuizScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_badge"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="@color/md_theme_light_onTertiaryContainer"
+                tools:text="Score: 0 / 0" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvQuizCounter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorPrimary"
+                tools:text="Question 1 of 42" />
+
+        </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Cardora.Card.Elevated"
@@ -33,14 +95,29 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md">
 
-            <TextView
-                android:id="@+id/tvQuizQuestion"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/spacing_lg"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textColor="?attr/colorOnSurface"
-                tools:text="What does Omotenashi (Japan) mean?" />
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipQuizDifficulty"
+                    style="@style/Widget.Cardora.Chip.Category"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Easy" />
+
+                <TextView
+                    android:id="@+id/tvQuizQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="What does Diwali celebrate in Indian culture?" />
+
+            </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
@@ -49,8 +126,8 @@
             style="@style/Widget.Cardora.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
-            tools:text="Option 1" />
+            android:layout_marginTop="@dimen/spacing_md"
+            tools:text="Option A" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption2"
@@ -58,7 +135,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Option 2" />
+            tools:text="Option B" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption3"
@@ -66,18 +143,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Option 3" />
+            tools:text="Option C" />
 
-        <TextView
-            android:id="@+id/tvQuizFeedback"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOption4"
+            style="@style/Widget.Cardora.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            tools:text="Option D" />
+
+        <LinearLayout
+            android:id="@+id/layoutQuizFeedbackBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
+            android:background="@drawable/bg_cardora_hero_gradient"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md"
             android:visibility="gone"
-            tools:text="Correct! Well done."
-            tools:visibility="visible" />
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvQuizFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/md_theme_light_onPrimaryContainer"
+                tools:text="Correct! Well done." />
+
+            <TextView
+                android:id="@+id/tvQuizExplanation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/md_theme_light_onPrimaryContainer"
+                tools:text="Diwali is the Festival of Lights." />
+
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNextQuestion"

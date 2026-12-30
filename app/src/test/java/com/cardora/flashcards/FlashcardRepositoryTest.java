@@ -31,7 +31,8 @@ public class FlashcardRepositoryTest {
                 category.getDescription(), Collections.singletonList(card));
         QuizQuestion question = new QuizQuestion(
                 "q-1", "cat-1", "What is Chado?",
-                "The Way of Tea", "Mountain Hike", "Boat Festival", 0);
+                "The Way of Tea", "Mountain Hike", "Boat Festival", "Winter Feast",
+                0, "Chado is the traditional Japanese Way of Tea.", "Easy");
         StudyProgress progress = new StudyProgress("card-1", 3, true, 1000L);
         Achievement achievement = new Achievement(
                 "ach-1", "Starter", "First review", 1, 1, true, 2000L);

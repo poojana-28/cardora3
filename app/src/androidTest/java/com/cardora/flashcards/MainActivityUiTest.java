@@ -139,4 +139,16 @@ public class MainActivityUiTest {
         onView(withId(R.id.btnClearFilters)).perform(click());
         onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 42"))));
     }
+
+    @Test
+    public void quizScreenDisplaysFourOptionsDifficultyAndExplanation() {
+        onView(withId(R.id.nav_quiz)).perform(click());
+        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 42"))));
+        onView(withId(R.id.chipQuizDifficulty)).check(matches(isDisplayed()));
+        onView(withId(R.id.btnOption4)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.btnOption1)).perform(click());
+        onView(withId(R.id.layoutQuizFeedbackBox)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvQuizExplanation)).check(matches(isDisplayed()));
+    }
 }

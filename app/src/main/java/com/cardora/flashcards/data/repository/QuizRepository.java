@@ -64,6 +64,20 @@ public class QuizRepository {
         return result;
     }
 
+    public List<QuizQuestion> getQuestionsByDifficulty(String difficulty) {
+        List<QuizQuestion> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                QuizQuestionEntry.TABLE_NAME, null,
+                QuizQuestionEntry.COL_DIFFICULTY + " = ?", new String[]{difficulty},
+                null, null, null)) {
+            while (cursor.moveToNext()) {
+                result.add(readQuestion(cursor));
+            }
+        }
+        return result;
+    }
+
     public int updateQuestion(QuizQuestion question) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues cv = toQuestionValues(question);
@@ -134,7 +148,10 @@ public class QuizRepository {
         cv.put(QuizQuestionEntry.COL_OPTION_A, question.getOptionA());
         cv.put(QuizQuestionEntry.COL_OPTION_B, question.getOptionB());
         cv.put(QuizQuestionEntry.COL_OPTION_C, question.getOptionC());
+        cv.put(QuizQuestionEntry.COL_OPTION_D, question.getOptionD());
         cv.put(QuizQuestionEntry.COL_CORRECT_INDEX, question.getCorrectOptionIndex());
+        cv.put(QuizQuestionEntry.COL_EXPLANATION, question.getExplanation());
+        cv.put(QuizQuestionEntry.COL_DIFFICULTY, question.getDifficulty());
         return cv;
     }
 
@@ -146,7 +163,10 @@ public class QuizRepository {
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_OPTION_A)),
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_OPTION_B)),
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_OPTION_C)),
-                cursor.getInt(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_CORRECT_INDEX))
+                cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_OPTION_D)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_CORRECT_INDEX)),
+                cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_EXPLANATION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionEntry.COL_DIFFICULTY))
         );
     }
 }

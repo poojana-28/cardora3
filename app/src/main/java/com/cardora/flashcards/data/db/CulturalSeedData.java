@@ -250,66 +250,311 @@ public final class CulturalSeedData {
     }
 
     private static void seedQuizQuestions(SQLiteDatabase db) {
+        // Indian Culture (7)
         insertQuizQuestion(db, "q-1", "deck-indian",
                 "What does \"Diwali\" celebrate in Indian culture?",
                 "The triumph of light over darkness and knowledge over ignorance",
                 "The arrival of winter solstice snow",
-                "A traditional boat race in Kerala", 0);
+                "A traditional boat race in Kerala",
+                "A harvest moon lantern parade", 0,
+                "Diwali is the Festival of Lights, when clay diyas and rangoli welcome wisdom and prosperity.", "Easy");
         insertQuizQuestion(db, "q-2", "deck-indian",
                 "What is \"Rangoli\"?",
                 "A classical stringed instrument",
                 "Intricate floor art made with colored flour, sand, or petals",
-                "A spiced lentil soup", 1);
-        insertQuizQuestion(db, "q-3", "deck-japanese",
+                "A spiced lentil soup",
+                "A ceremonial silk turban", 1,
+                "Rangoli is drawn at home thresholds during festivals to welcome good fortune.", "Easy");
+        insertQuizQuestion(db, "q-3", "deck-indian",
+                "Which spices are signature ingredients in traditional \"Masala Chai\"?",
+                "Saffron, nutmeg, and oregano",
+                "Cardamom, ginger, cinnamon, and cloves",
+                "Turmeric, cumin, and coriander",
+                "Star anise, basil, and fennel", 1,
+                "Masala Chai simmers black tea with milk and warming spices like cardamom and ginger.", "Easy");
+        insertQuizQuestion(db, "q-4", "deck-indian",
+                "Which two cities are especially famous for regional styles of \"Biryani\"?",
+                "Jaipur and Udaipur",
+                "Hyderabad and Lucknow",
+                "Shimla and Darjeeling",
+                "Kochi and Madurai", 1,
+                "Hyderabadi and Lucknowi biryanis reflect centuries of royal Mughlai and regional culinary craft.", "Medium");
+        insertQuizQuestion(db, "q-5", "deck-indian",
+                "How long is a traditional unstitched \"Saree\" typically?",
+                "One to two yards",
+                "Three to four yards",
+                "Five to nine yards",
+                "Twelve to fifteen yards", 2,
+                "A traditional saree is five to nine yards of silk or cotton draped without stitching.", "Medium");
+        insertQuizQuestion(db, "q-6", "deck-indian",
+                "What is \"Gulal\" associated with during Holi?",
+                "Sweet fried pastries",
+                "Natural colored powders tossed in celebration",
+                "Clay oil lamps",
+                "Bamboo flutes", 1,
+                "During Holi, revelers toss vibrant gulal powders to celebrate spring and unity.", "Medium");
+        insertQuizQuestion(db, "q-7", "deck-indian",
+                "From which Indian state's temple traditions did \"Bharatanatyam\" originate?",
+                "Punjab",
+                "Gujarat",
+                "Tamil Nadu",
+                "Assam", 2,
+                "Bharatanatyam originated in Tamil Nadu temples, uniting mudras, rhythm, and storytelling.", "Hard");
+
+        // Japanese Culture (7)
+        insertQuizQuestion(db, "q-8", "deck-japanese",
                 "What does \"Omotenashi\" represent in Japan?",
                 "Wholehearted hospitality without expecting anything in return",
                 "A seasonal autumn harvest dance",
-                "A style of woodblock printing", 0);
-        insertQuizQuestion(db, "q-4", "deck-japanese",
+                "A style of woodblock printing",
+                "A ceremonial martial arts bow", 0,
+                "Omotenashi is rooted in the tea ceremony and anticipates a guest's needs selflessly.", "Easy");
+        insertQuizQuestion(db, "q-9", "deck-japanese",
+                "What is \"Hanami\"?",
+                "Folding paper cranes",
+                "Viewing spring cherry blossoms with family and friends",
+                "Writing wishes on bamboo strips",
+                "Cooking seasonal noodle soup", 1,
+                "Hanami celebrates the fleeting beauty of sakura blossoms each spring.", "Easy");
+        insertQuizQuestion(db, "q-10", "deck-japanese",
                 "What is the Japanese art of \"Kintsugi\"?",
-                "Folding square paper into cranes",
+                "Arranging seasonal wildflowers",
                 "Repairing broken pottery with gold-dusted lacquer",
-                "Arranging seasonal wildflowers", 1);
-        insertQuizQuestion(db, "q-5", "deck-chinese",
+                "Carving wooden temple masks",
+                "Dyeing indigo cotton cloth", 1,
+                "Kintsugi treats breakage and repair as an honored part of an object's history.", "Medium");
+        insertQuizQuestion(db, "q-11", "deck-japanese",
+                "What are \"Tanzaku\" used for during the Tanabata festival?",
+                "Wrapping ceremonial gifts",
+                "Writing wishes to hang on bamboo branches",
+                "Serving matcha tea",
+                "Fastening a kimono sash", 1,
+                "During Tanabata, people write wishes on colorful paper strips called tanzaku.", "Medium");
+        insertQuizQuestion(db, "q-12", "deck-japanese",
+                "What is the wide sash used to fasten a \"Kimono\" called?",
+                "Obi",
+                "Tabi",
+                "Geta",
+                "Haori", 0,
+                "An obi is the decorative wide sash wrapped around a kimono.", "Medium");
+        insertQuizQuestion(db, "q-13", "deck-japanese",
+                "What do a thousand folded paper cranes (\"Senbazuru\") symbolize in Origami?",
+                "Wealth and harvest",
+                "Peace, hope, and healing",
+                "Speed and victory",
+                "Winter endurance", 1,
+                "Folding 1,000 paper cranes is a cherished Japanese symbol of peace and healing.", "Easy");
+        insertQuizQuestion(db, "q-14", "deck-japanese",
+                "Why was \"Washoku\" recognized by UNESCO as Intangible Cultural Heritage?",
+                "For its exclusive use of royal banquet dishes",
+                "For its emphasis on seasonal ingredients, balance, and respect for nature",
+                "For its 500-year-old spice trade routes",
+                "For its street-food night markets", 1,
+                "Washoku embodies harmony with nature through seasonal, balanced Japanese cuisine.", "Hard");
+
+        // Chinese Culture (7)
+        insertQuizQuestion(db, "q-15", "deck-chinese",
                 "What are \"Hongbao\" gifted during Chinese New Year?",
                 "Bamboo flutes",
                 "Jade tea cups",
-                "Red envelopes symbolizing good fortune", 2);
-        insertQuizQuestion(db, "q-6", "deck-chinese",
+                "Red envelopes symbolizing good fortune",
+                "Lotus-paste mooncakes", 2,
+                "Elders gift red envelopes (hongbao) to share blessings and good fortune.", "Easy");
+        insertQuizQuestion(db, "q-16", "deck-chinese",
+                "Which pastry is traditionally shared during the Mid-Autumn Festival (\"Zhongqiu Jie\")?",
+                "Jiaozi",
+                "Mooncakes",
+                "Spring rolls",
+                "Steamed buns", 1,
+                "Round mooncakes symbolize family unity under the full autumn moon.", "Easy");
+        insertQuizQuestion(db, "q-17", "deck-chinese",
+                "What does the Cantonese phrase \"Dim Sum\" literally translate to?",
+                "Morning feast",
+                "Touch the heart",
+                "Golden dragon",
+                "Shared table", 1,
+                "Dim sum means 'touch the heart,' enjoyed over tea during yum cha gatherings.", "Medium");
+        insertQuizQuestion(db, "q-18", "deck-chinese",
+                "What do crescent-shaped \"Jiaozi\" dumplings resemble, symbolizing wealth?",
+                "Lotus petals",
+                "Ancient silver ingots",
+                "Paper lanterns",
+                "Bamboo leaves", 1,
+                "Jiaozi are shaped like ancient Chinese silver ingots to wish for prosperity.", "Medium");
+        insertQuizQuestion(db, "q-19", "deck-chinese",
+                "What is \"Hanfu\"?",
+                "A traditional bronze bell",
+                "Historic flowing silk robes worn across Chinese dynasties",
+                "A style of landscape painting",
+                "A lunar calendar instrument", 1,
+                "Hanfu refers to traditional cross-collared, wide-sleeved Chinese historical attire.", "Medium");
+        insertQuizQuestion(db, "q-20", "deck-chinese",
                 "Which four items are the 'Four Treasures of the Study' in Chinese calligraphy?",
                 "Brush, inkstick, xuan paper, and inkstone",
                 "Silk, loom, shuttle, and dye",
-                "Gong, drum, flute, and cymbals", 0);
-        insertQuizQuestion(db, "q-7", "deck-african",
+                "Gong, drum, flute, and cymbals",
+                "Tea pot, cup, tray, and whisk", 0,
+                "Calligraphers rely on brush, inkstick, xuan paper, and inkstone as the Four Treasures.", "Hard");
+        insertQuizQuestion(db, "q-21", "deck-chinese",
+                "What does the practice of \"Tai Chi\" cultivate?",
+                "Rapid sprinting speed",
+                "Balance, breath, and inner calm through slow flowing movements",
+                "Competitive sword fencing",
+                "Percussion rhythm", 1,
+                "Tai Chi unites gentle martial movement with mindfulness and breath.", "Easy");
+
+        // African Culture (7)
+        insertQuizQuestion(db, "q-22", "deck-african",
                 "What is the core meaning of \"Ubuntu\"?",
                 "I am because we are—shared humanity and compassion",
                 "Solitary meditation in the desert",
-                "A royal palace architectural style", 0);
-        insertQuizQuestion(db, "q-8", "deck-african",
+                "A royal palace architectural style",
+                "A coastal fishing ritual", 0,
+                "Ubuntu is a Southern African philosophy emphasizing community and mutual care.", "Easy");
+        insertQuizQuestion(db, "q-23", "deck-african",
                 "Who is a \"Griot\" in West African heritage?",
                 "A stone sculptor",
                 "An oral historian, poet, and musician preserving genealogies",
-                "A traditional spice merchant", 1);
-        insertQuizQuestion(db, "q-9", "deck-european",
+                "A traditional spice merchant",
+                "A desert caravan navigator", 1,
+                "Griots preserve oral history and genealogies, often accompanied by the kora harp.", "Medium");
+        insertQuizQuestion(db, "q-24", "deck-african",
+                "What does the Ga harvest festival \"Homowo\" in Ghana mean?",
+                "Welcoming the rains",
+                "Hooting at hunger",
+                "Song of the river",
+                "Dancing under the stars", 1,
+                "Homowo celebrates an abundant harvest by 'hooting at hunger' with kpekple and drumming.", "Hard");
+        insertQuizQuestion(db, "q-25", "deck-african",
+                "Which West African dish is a centerpiece of celebrations across Nigeria, Ghana, and Senegal?",
+                "Injera",
+                "Jollof Rice",
+                "Tagine",
+                "Bobotie", 1,
+                "Jollof Rice is simmered in rich tomato, pepper, and onion sauce for festive gatherings.", "Easy");
+        insertQuizQuestion(db, "q-26", "deck-african",
+                "Which grain is used to make Ethiopia's spongy flatbread \"Injera\"?",
+                "Barley",
+                "Teff",
+                "Rye",
+                "Oats", 1,
+                "Injera is fermented from nutrient-rich teff flour and serves as both plate and utensil.", "Medium");
+        insertQuizQuestion(db, "q-27", "deck-african",
+                "In Ghanaian \"Kente Cloth\", what do gold threads traditionally symbolize?",
+                "Winter frost",
+                "Royalty and serenity",
+                "Ocean voyages",
+                "Harvest rain", 1,
+                "Gold in Kente cloth represents royalty, spiritual richness, and serenity.", "Hard");
+        insertQuizQuestion(db, "q-28", "deck-african",
+                "Who traditionally creates the geometric \"Ndebele House Painting\" murals in South Africa?",
+                "Village blacksmiths",
+                "Ndebele women",
+                "Traveling merchants",
+                "Royal drummers", 1,
+                "Ndebele women paint bold, symmetrical murals to express identity and life milestones.", "Medium");
+
+        // European Culture (7)
+        insertQuizQuestion(db, "q-29", "deck-european",
                 "What does the Danish concept \"Hygge\" describe?",
                 "Competitive alpine skiing",
                 "Cozy contentment and warm conviviality",
-                "A medieval knights' tournament", 1);
-        insertQuizQuestion(db, "q-10", "deck-european",
+                "A medieval knights' tournament",
+                "An opera singing technique", 1,
+                "Hygge captures cozy comfort and warm togetherness, especially during long winters.", "Easy");
+        insertQuizQuestion(db, "q-30", "deck-european",
                 "How is a Renaissance \"Fresco\" created?",
                 "By carving marble with chisels",
                 "By weaving dyed wool on a loom",
-                "By painting pigment onto freshly laid wet lime plaster", 2);
-        insertQuizQuestion(db, "q-11", "deck-american",
+                "By painting pigment onto freshly laid wet lime plaster",
+                "By firing glazed tiles in a kiln", 2,
+                "As wet lime plaster dries, fresco pigments fuse permanently into the wall.", "Hard");
+        insertQuizQuestion(db, "q-31", "deck-european",
+                "What is \"Carnevale di Venezia\" most famous for?",
+                "Ice sculptures",
+                "Ornate handcrafted masks and canal processions",
+                "Highland bagpipe contests",
+                "Olive harvest banquets", 1,
+                "Venice's Carnevale has featured elaborate masks since the 12th century.", "Easy");
+        insertQuizQuestion(db, "q-32", "deck-european",
+                "What seasonal event does Sweden's \"Midsommar\" celebrate?",
+                "The winter solstice",
+                "The summer solstice and longest day of the year",
+                "The spring equinox",
+                "The autumn grape harvest", 1,
+                "Midsommar celebrates the longest day with maypole dancing and wildflower crowns.", "Easy");
+        insertQuizQuestion(db, "q-33", "deck-european",
+                "In which Spanish region did \"Paella\" originate?",
+                "Galicia",
+                "Valencia",
+                "Catalonia",
+                "Asturias", 1,
+                "Paella originated in Valencia as a saffron rice dish cooked in a wide shallow pan.", "Medium");
+        insertQuizQuestion(db, "q-34", "deck-european",
+                "What material was historically used to weave Scottish \"Tartan Kilts\" for Highland weather?",
+                "Linen",
+                "Heavy wool",
+                "Raw silk",
+                "Canvas", 1,
+                "Heavy wool tartans kept Highlanders warm and dry in rugged Scottish weather.", "Medium");
+        insertQuizQuestion(db, "q-35", "deck-european",
+                "Which emotional quality is central to Portuguese \"Fado\" music?",
+                "Saudade (poetic longing)",
+                "Comic satire",
+                "Military triumph",
+                "Pastoral silence", 0,
+                "Fado evokes saudade—deep poetic longing—accompanied by the 12-string Portuguese guitar.", "Hard");
+
+        // American Culture (7)
+        insertQuizQuestion(db, "q-36", "deck-american",
                 "What are the Indigenous \"Three Sisters\" crops?",
                 "Wheat, barley, and oats",
                 "Corn, beans, and squash",
-                "Apples, cherries, and pears", 1);
-        insertQuizQuestion(db, "q-12", "deck-american",
+                "Apples, cherries, and pears",
+                "Potatoes, carrots, and onions", 1,
+                "Corn, beans, and squash grow symbiotically in Indigenous companion planting.", "Easy");
+        insertQuizQuestion(db, "q-37", "deck-american",
                 "Where did \"Jazz\" originate as an American musical art form?",
                 "New Orleans",
                 "Seattle",
-                "Boston", 0);
+                "Boston",
+                "Denver", 0,
+                "Jazz emerged in New Orleans, blending African rhythms, blues, and brass traditions.", "Easy");
+        insertQuizQuestion(db, "q-38", "deck-american",
+                "What is a Native American \"Powwow\"?",
+                "A winter sled race",
+                "An intertribal gathering celebrating heritage through dance, drumming, and song",
+                "A coastal pottery market",
+                "A maple syrup harvest", 1,
+                "Powwows bring tribes together to honor ancestors through regalia, drumming, and dance.", "Easy");
+        insertQuizQuestion(db, "q-39", "deck-american",
+                "What are the marigold-decorated home altars built for \"Día de los Muertos\" called?",
+                "Piñatas",
+                "Ofrendas",
+                "Posadas",
+                "Cascarones", 1,
+                "Ofrendas display candles, marigolds, and photos to welcome departed loved ones.", "Medium");
+        insertQuizQuestion(db, "q-40", "deck-american",
+                "Which three culinary traditions blend together in Louisiana \"Gumbo\"?",
+                "Nordic, Celtic, and Slavic",
+                "West African, French, and Native American",
+                "Japanese, Persian, and Greek",
+                "German, Dutch, and Swiss", 1,
+                "Gumbo unites West African okra, French roux, and Native American filé powder.", "Hard");
+        insertQuizQuestion(db, "q-41", "deck-american",
+                "For whom were riveted \"Blue Jeans (Denim)\" originally created in 19th-century California?",
+                "Opera performers",
+                "Gold-rush miners and laborers",
+                "Sailing captains",
+                "University scholars", 1,
+                "Riveted denim trousers began as durable workwear for California miners.", "Medium");
+        insertQuizQuestion(db, "q-42", "deck-american",
+                "Where did the acclaimed geometric \"Gee's Bend Quilts\" originate?",
+                "Vermont",
+                "Alabama",
+                "Oregon",
+                "Montana", 1,
+                "African American women in Gee's Bend, Alabama turned repurposed fabric into bold folk art.", "Hard");
     }
 
     private static void seedAchievements(SQLiteDatabase db) {
@@ -352,7 +597,8 @@ public final class CulturalSeedData {
 
     private static void insertQuizQuestion(
             SQLiteDatabase db, String id, String categoryId, String questionText,
-            String optionA, String optionB, String optionC, int correctIndex) {
+            String optionA, String optionB, String optionC, String optionD,
+            int correctIndex, String explanation, String difficulty) {
         ContentValues cv = new ContentValues();
         cv.put(QuizQuestionEntry.COL_ID, id);
         cv.put(QuizQuestionEntry.COL_CATEGORY_ID, categoryId);
@@ -360,7 +606,10 @@ public final class CulturalSeedData {
         cv.put(QuizQuestionEntry.COL_OPTION_A, optionA);
         cv.put(QuizQuestionEntry.COL_OPTION_B, optionB);
         cv.put(QuizQuestionEntry.COL_OPTION_C, optionC);
+        cv.put(QuizQuestionEntry.COL_OPTION_D, optionD);
         cv.put(QuizQuestionEntry.COL_CORRECT_INDEX, correctIndex);
+        cv.put(QuizQuestionEntry.COL_EXPLANATION, explanation);
+        cv.put(QuizQuestionEntry.COL_DIFFICULTY, difficulty);
         db.insert(QuizQuestionEntry.TABLE_NAME, null, cv);
     }
 

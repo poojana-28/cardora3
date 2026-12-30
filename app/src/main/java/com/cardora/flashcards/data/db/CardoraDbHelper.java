@@ -75,7 +75,10 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
                 + QuizQuestionEntry.COL_OPTION_A + " TEXT NOT NULL, "
                 + QuizQuestionEntry.COL_OPTION_B + " TEXT NOT NULL, "
                 + QuizQuestionEntry.COL_OPTION_C + " TEXT NOT NULL, "
+                + QuizQuestionEntry.COL_OPTION_D + " TEXT NOT NULL, "
                 + QuizQuestionEntry.COL_CORRECT_INDEX + " INTEGER NOT NULL, "
+                + QuizQuestionEntry.COL_EXPLANATION + " TEXT NOT NULL, "
+                + QuizQuestionEntry.COL_DIFFICULTY + " TEXT NOT NULL, "
                 + "FOREIGN KEY(" + QuizQuestionEntry.COL_CATEGORY_ID + ") REFERENCES "
                 + CategoryEntry.TABLE_NAME + "(" + CategoryEntry.COL_ID + ") ON DELETE CASCADE)");
 

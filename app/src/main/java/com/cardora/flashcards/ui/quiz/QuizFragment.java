@@ -21,17 +21,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Cultural Quiz destination backed by SQLite quiz questions and persistent score tracking.
+ * Cultural Quiz destination backed by 42 SQLite 4-option questions with explanations,
+ * difficulty filtering, and persistent score tracking.
  */
 public class QuizFragment extends Fragment {
 
+    private static final String KEY_DIFFICULTY = "key_difficulty";
     private static final String KEY_QUESTION_INDEX = "key_question_index";
     private static final String KEY_ANSWERED = "key_answered";
     private static final String KEY_LAST_CORRECT = "key_last_correct";
+    private static final String DIFFICULTY_ALL = "ALL";
 
     private FragmentQuizBinding binding;
     private MainViewModel mainViewModel;
+    private QuizRepository quizRepository;
     private final List<QuizQuestion> questions = new ArrayList<>();
+    private String selectedDifficulty = DIFFICULTY_ALL;
     private int questionIndex = 0;
     private boolean answered = false;
     private boolean lastCorrect = false;
@@ -50,19 +55,38 @@ public class QuizFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         if (savedInstanceState != null) {
+            selectedDifficulty = savedInstanceState.getString(KEY_DIFFICULTY, DIFFICULTY_ALL);
             questionIndex = savedInstanceState.getInt(KEY_QUESTION_INDEX, 0);
             answered = savedInstanceState.getBoolean(KEY_ANSWERED, false);
             lastCorrect = savedInstanceState.getBoolean(KEY_LAST_CORRECT, false);
         }
 
         mainViewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        quizRepository =
+                ((CardoraApplication) requireActivity().getApplication()).getQuizRepository();
+
         binding.quizHeader.tvSectionTitle.setText(R.string.quiz_title);
         binding.quizHeader.tvSectionSubtitle.setText(R.string.quiz_subtitle);
 
-        QuizRepository quizRepository =
-                ((CardoraApplication) requireActivity().getApplication()).getQuizRepository();
-        questions.clear();
-        questions.addAll(quizRepository.getAllQuestions());
+        binding.chipGroupDifficulty.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) {
+                return;
+            }
+            int id = checkedIds.get(0);
+            if (id == R.id.chipDiffEasy) {
+                selectedDifficulty = "Easy";
+            } else if (id == R.id.chipDiffMedium) {
+                selectedDifficulty = "Medium";
+            } else if (id == R.id.chipDiffHard) {
+                selectedDifficulty = "Hard";
+            } else {
+                selectedDifficulty = DIFFICULTY_ALL;
+            }
+            questionIndex = 0;
+            answered = false;
+            loadQuestions();
+            renderQuestion();
+        });
 
         mainViewModel.getQuizCorrectCount().observe(getViewLifecycleOwner(), correct -> updateScore());
         mainViewModel.getQuizAttemptedCount().observe(getViewLifecycleOwner(), attempted -> updateScore());
@@ -75,7 +99,20 @@ public class QuizFragment extends Fragment {
             }
         });
 
+        loadQuestions();
         renderQuestion();
+    }
+
+    private void loadQuestions() {
+        questions.clear();
+        if (DIFFICULTY_ALL.equals(selectedDifficulty)) {
+            questions.addAll(quizRepository.getAllQuestions());
+        } else {
+            questions.addAll(quizRepository.getQuestionsByDifficulty(selectedDifficulty));
+        }
+        if (questionIndex >= questions.size()) {
+            questionIndex = 0;
+        }
     }
 
     private void updateScore() {
@@ -96,10 +133,14 @@ public class QuizFragment extends Fragment {
         }
         QuizQuestion question = questions.get(questionIndex % questions.size());
 
+        binding.tvQuizCounter.setText(getString(
+                R.string.quiz_counter_format, questionIndex + 1, questions.size()));
+        binding.chipQuizDifficulty.setText(question.getDifficulty());
         binding.tvQuizQuestion.setText(question.getQuestionText());
         binding.btnOption1.setText(question.getOptionA());
         binding.btnOption2.setText(question.getOptionB());
         binding.btnOption3.setText(question.getOptionC());
+        binding.btnOption4.setText(question.getOptionD());
 
         binding.btnOption1.setOnClickListener(
                 v -> handleAnswer(question.getCategoryId(), 0 == question.getCorrectOptionIndex()));
@@ -107,17 +148,21 @@ public class QuizFragment extends Fragment {
                 v -> handleAnswer(question.getCategoryId(), 1 == question.getCorrectOptionIndex()));
         binding.btnOption3.setOnClickListener(
                 v -> handleAnswer(question.getCategoryId(), 2 == question.getCorrectOptionIndex()));
+        binding.btnOption4.setOnClickListener(
+                v -> handleAnswer(question.getCategoryId(), 3 == question.getCorrectOptionIndex()));
 
         binding.btnOption1.setEnabled(!answered);
         binding.btnOption2.setEnabled(!answered);
         binding.btnOption3.setEnabled(!answered);
+        binding.btnOption4.setEnabled(!answered);
 
         if (answered) {
-            binding.tvQuizFeedback.setVisibility(View.VISIBLE);
+            binding.layoutQuizFeedbackBox.setVisibility(View.VISIBLE);
             binding.tvQuizFeedback.setText(
                     lastCorrect ? R.string.quiz_correct : R.string.quiz_incorrect);
+            binding.tvQuizExplanation.setText(question.getExplanation());
         } else {
-            binding.tvQuizFeedback.setVisibility(View.GONE);
+            binding.layoutQuizFeedbackBox.setVisibility(View.GONE);
         }
     }
 
@@ -134,6 +179,7 @@ public class QuizFragment extends Fragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        outState.putString(KEY_DIFFICULTY, selectedDifficulty);
         outState.putInt(KEY_QUESTION_INDEX, questionIndex);
         outState.putBoolean(KEY_ANSWERED, answered);
         outState.putBoolean(KEY_LAST_CORRECT, lastCorrect);

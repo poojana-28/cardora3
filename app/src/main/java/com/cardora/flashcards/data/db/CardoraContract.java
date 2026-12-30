@@ -11,7 +11,7 @@ public final class CardoraContract {
     }
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
     public static final class CategoryEntry implements BaseColumns {
         public static final String TABLE_NAME = "categories";
@@ -48,7 +48,10 @@ public final class CardoraContract {
         public static final String COL_OPTION_A = "option_a";
         public static final String COL_OPTION_B = "option_b";
         public static final String COL_OPTION_C = "option_c";
+        public static final String COL_OPTION_D = "option_d";
         public static final String COL_CORRECT_INDEX = "correct_option_index";
+        public static final String COL_EXPLANATION = "explanation";
+        public static final String COL_DIFFICULTY = "difficulty";
     }
 
     public static final class QuizScoreEntry implements BaseColumns {

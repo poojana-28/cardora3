@@ -55,6 +55,10 @@
     <string name="quiz_title">Cultural Quiz</string>
     <string name="quiz_subtitle">Test your knowledge of world traditions</string>
     <string name="quiz_score_format">Score: %1$d / %2$d</string>
+    <string name="quiz_counter_format">Question %1$d of %2$d</string>
+    <string name="quiz_difficulty_easy">Easy</string>
+    <string name="quiz_difficulty_medium">Medium</string>
+    <string name="quiz_difficulty_hard">Hard</string>
     <string name="quiz_question_format">What does "%1$s" (%2$s) mean?</string>
     <string name="quiz_correct">Correct! Well done.</string>
     <string name="quiz_incorrect">Not quite — keep exploring!</string>

@@ -28,7 +28,10 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Instrumentation tests verifying SQLite initialization, CRUD operations across all 7 tables,
@@ -72,7 +75,24 @@ public class CardoraDatabaseTest {
             assertFalse(card.getCategory().isEmpty());
             assertFalse(card.getImageResName().isEmpty());
         }
-        assertTrue(quizRepo.getAllQuestions().size() >= 12);
+        List<QuizQuestion> allQuestions = quizRepo.getAllQuestions();
+        assertTrue("Expected at least 40 quiz questions, found " + allQuestions.size(),
+                allQuestions.size() >= 40);
+        Set<String> validDifficulties = new HashSet<>(Arrays.asList("Easy", "Medium", "Hard"));
+        for (QuizQuestion q : allQuestions) {
+            assertFalse(q.getQuestionText().isEmpty());
+            assertFalse(q.getOptionA().isEmpty());
+            assertFalse(q.getOptionB().isEmpty());
+            assertFalse(q.getOptionC().isEmpty());
+            assertFalse(q.getOptionD().isEmpty());
+            assertTrue(q.getCorrectOptionIndex() >= 0 && q.getCorrectOptionIndex() <= 3);
+            assertFalse(q.getExplanation().isEmpty());
+            assertTrue("Invalid difficulty: " + q.getDifficulty(),
+                    validDifficulties.contains(q.getDifficulty()));
+        }
+        assertFalse(quizRepo.getQuestionsByDifficulty("Easy").isEmpty());
+        assertFalse(quizRepo.getQuestionsByDifficulty("Medium").isEmpty());
+        assertFalse(quizRepo.getQuestionsByDifficulty("Hard").isEmpty());
         assertFalse(progressRepo.getAllAchievements().isEmpty());
     }
 
@@ -127,14 +147,16 @@ public class CardoraDatabaseTest {
     public void quizQuestionsAndScoresCrudWorks() {
         QuizQuestion question = new QuizQuestion(
                 "q-test", "deck-japanese", "What is Ikigai?",
-                "Reason for being", "Tea bowl", "Winter festival", 0);
+                "Reason for being", "Tea bowl", "Winter festival", "Silk sash", 0,
+                "Ikigai means a motivating reason for being.", "Medium");
         assertTrue(quizRepo.insertQuestion(question));
 
         QuizQuestion updated = new QuizQuestion(
                 "q-test", "deck-japanese", "What does Ikigai mean?",
-                "Reason for being", "Tea bowl", "Winter festival", 0);
+                "Reason for being", "Tea bowl", "Winter festival", "Silk sash", 0,
+                "Ikigai refers to one's purpose in life.", "Medium");
         assertEquals(1, quizRepo.updateQuestion(updated));
-        assertTrue(quizRepo.getQuestionsByCategory("deck-japanese").size() >= 2);
+        assertTrue(quizRepo.getQuestionsByCategory("deck-japanese").size() >= 7);
 
         long scoreId = quizRepo.recordScore("deck-japanese", 2, 3);
         assertTrue(scoreId > 0);
