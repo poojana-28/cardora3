@@ -2,6 +2,15 @@
 <resources>
     <string name="app_name">Cardora</string>
     <string name="home_subtitle">Cultural Flashcards</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_quiz">Quiz</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home -->
     <string name="welcome_title">Explore World Cultures</string>
     <string name="welcome_description">Discover traditions, greetings, proverbs, and heritage through interactive cultural flashcards.</string>
     <string name="featured_badge">Featured Card</string>
@@ -11,4 +20,38 @@
     <string name="action_start_learning">Start Learning</string>
     <string name="action_browse_decks">Browse Decks</string>
     <string name="deck_count_format">%1$d cultural decks ready</string>
+
+    <!-- Flashcards -->
+    <string name="flashcards_title">Cultural Flashcards</string>
+    <string name="flashcards_subtitle">Tap the card to flip between term and meaning</string>
+    <string name="flashcard_counter_format">Card %1$d of %2$d</string>
+    <string name="action_flip_card">Flip Card</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="tap_to_reveal">Tap to reveal meaning &amp; cultural note</string>
+    <string name="tap_to_front">Tap to show cultural term</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">Cultural Quiz</string>
+    <string name="quiz_subtitle">Test your knowledge of world traditions</string>
+    <string name="quiz_score_format">Score: %1$d / %2$d</string>
+    <string name="quiz_question_format">What does "%1$s" (%2$s) mean?</string>
+    <string name="quiz_correct">Correct! Well done.</string>
+    <string name="quiz_incorrect">Not quite — keep exploring!</string>
+    <string name="action_next_question">Next Question</string>
+
+    <!-- Learn -->
+    <string name="learn_title">Cultural Decks</string>
+    <string name="learn_subtitle">Choose a region or theme to study</string>
+    <string name="deck_cards_count_format">%1$d cards</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Your Cultural Journey</string>
+    <string name="profile_subtitle">Progress &amp; daily milestones</string>
+    <string name="profile_learner_name">Cultural Explorer</string>
+    <string name="profile_learner_level">Level 1 • Global Curious</string>
+    <string name="stat_cards_reviewed">Cards Reviewed</string>
+    <string name="stat_quiz_score">Quiz Correct</string>
+    <string name="stat_decks_available">Decks Available</string>
+    <string name="stat_daily_streak">Day Streak</string>
 </resources>

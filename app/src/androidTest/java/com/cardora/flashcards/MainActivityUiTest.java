@@ -18,7 +18,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 /**
- * Instrumentation UI tests for {@link MainActivity} and Cardora Material 3 components.
+ * Instrumentation UI tests for bottom navigation and state preservation across Cardora screens.
  */
 @RunWith(AndroidJUnit4.class)
 public class MainActivityUiTest {
@@ -28,19 +28,38 @@ public class MainActivityUiTest {
             new ActivityScenarioRule<>(MainActivity.class);
 
     @Test
-    public void mainScreenDisplaysThemeComponentsAndFeaturedCard() {
-        onView(withId(R.id.toolbar)).check(matches(isDisplayed()));
-        onView(withId(R.id.tvWelcomeTitle)).check(matches(isDisplayed()));
+    public void bottomNavigationSwitchesAcrossAllFiveScreens() {
+        onView(withId(R.id.bottomNavigation)).check(matches(isDisplayed()));
         onView(withId(R.id.cardPreview)).check(matches(isDisplayed()));
-        onView(withId(R.id.chipCardRegion)).check(matches(withText(containsString("Japan"))));
-        onView(withId(R.id.tvCardTerm)).check(matches(withText(containsString("Omotenashi"))));
-        onView(withId(R.id.btnBrowseDecks)).check(matches(isDisplayed()));
-        onView(withId(R.id.btnStartLearning)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.cardFlashcard)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_quiz)).perform(click());
+        onView(withId(R.id.tvQuizQuestion)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_learn)).perform(click());
+        onView(withId(R.id.rvDecks)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.tvProfileName)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_home)).perform(click());
+        onView(withId(R.id.cardPreview)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void startLearningButtonShowsDeckFeedback() {
-        onView(withId(R.id.btnStartLearning)).perform(click());
-        onView(withText(containsString("cultural decks ready"))).check(matches(isDisplayed()));
+    public void flashcardStateIsPreservedAcrossTabSwitches() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of"))));
+
+        onView(withId(R.id.btnNextCard)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
+
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.tvProfileName)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
     }
 }

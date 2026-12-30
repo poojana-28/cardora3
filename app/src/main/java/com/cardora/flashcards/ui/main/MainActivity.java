@@ -3,21 +3,37 @@ package com.cardora.flashcards.ui.main;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.cardora.flashcards.CardoraApplication;
 import com.cardora.flashcards.R;
-import com.cardora.flashcards.data.repository.FlashcardRepository;
 import com.cardora.flashcards.databinding.ActivityMainBinding;
-import com.cardora.flashcards.model.CulturalCard;
-import com.google.android.material.snackbar.Snackbar;
+import com.cardora.flashcards.ui.flashcards.FlashcardsFragment;
+import com.cardora.flashcards.ui.home.HomeFragment;
+import com.cardora.flashcards.ui.learn.LearnFragment;
+import com.cardora.flashcards.ui.profile.ProfileFragment;
+import com.cardora.flashcards.ui.quiz.QuizFragment;
 
 /**
- * Launcher activity for Cardora Cultural Flashcards.
+ * Main host activity managing bottom navigation across Home, Flashcards, Quiz, Learn,
+ * and Profile while preserving each destination's fragment instance and UI state.
  */
 public class MainActivity extends AppCompatActivity {
 
+    private static final String KEY_ACTIVE_TAG = "key_active_tag";
+    private static final String TAG_HOME = "tab_home";
+    private static final String TAG_FLASHCARDS = "tab_flashcards";
+    private static final String TAG_QUIZ = "tab_quiz";
+    private static final String TAG_LEARN = "tab_learn";
+    private static final String TAG_PROFILE = "tab_profile";
+
     private ActivityMainBinding binding;
+    private MainViewModel mainViewModel;
+    private String activeTag = TAG_HOME;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,42 +42,83 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
         setSupportActionBar(binding.toolbar);
-        bindFeaturedContent();
-    }
 
-    private void bindFeaturedContent() {
-        FlashcardRepository repository =
-                ((CardoraApplication) getApplication()).getFlashcardRepository();
+        mainViewModel = new ViewModelProvider(this).get(MainViewModel.class);
 
-        CulturalCard featured = repository.getFeaturedCard();
-        if (featured != null) {
-            binding.chipCardRegion.setText(
-                    featured.getRegion() + " • " + featured.getCategory());
-            binding.tvCardTerm.setText(featured.getTerm());
-            binding.tvCardPronunciation.setText(featured.getPronunciation());
-            binding.tvCardMeaning.setText(featured.getMeaning());
-            binding.tvCardCulturalNote.setText(featured.getCulturalNote());
+        if (savedInstanceState != null) {
+            activeTag = savedInstanceState.getString(KEY_ACTIVE_TAG, TAG_HOME);
+        } else {
+            switchToTag(TAG_HOME);
         }
 
-        int deckCount = repository.getAllDecks().size();
-        binding.tvDeckCount.setText(getString(R.string.deck_count_format, deckCount));
+        binding.bottomNavigation.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            mainViewModel.navigateToTab(itemId);
+            switchToTag(tagForMenuId(itemId));
+            return true;
+        });
 
-        binding.btnStartLearning.setOnClickListener(v ->
-                Snackbar.make(
-                        binding.getRoot(),
-                        getString(R.string.deck_count_format, deckCount),
-                        Snackbar.LENGTH_SHORT
-                ).show()
-        );
+        mainViewModel.getSelectedTabId().observe(this, tabId -> {
+            if (tabId != null && binding.bottomNavigation.getSelectedItemId() != tabId) {
+                binding.bottomNavigation.setSelectedItemId(tabId);
+            }
+        });
+    }
 
-        binding.btnBrowseDecks.setOnClickListener(v ->
-                Snackbar.make(
-                        binding.getRoot(),
-                        getString(R.string.action_browse_decks) + ": " + deckCount,
-                        Snackbar.LENGTH_SHORT
-                ).show()
-        );
+    private void switchToTag(@NonNull String targetTag) {
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction transaction = fm.beginTransaction();
+
+        Fragment currentFragment = fm.findFragmentByTag(activeTag);
+        if (currentFragment != null && !targetTag.equals(activeTag)) {
+            transaction.hide(currentFragment);
+        }
+
+        Fragment targetFragment = fm.findFragmentByTag(targetTag);
+        if (targetFragment == null) {
+            targetFragment = createFragmentForTag(targetTag);
+            transaction.add(R.id.navHostContainer, targetFragment, targetTag);
+        } else {
+            transaction.show(targetFragment);
+        }
+
+        activeTag = targetTag;
+        transaction.commit();
+    }
+
+    private Fragment createFragmentForTag(String tag) {
+        switch (tag) {
+            case TAG_FLASHCARDS:
+                return new FlashcardsFragment();
+            case TAG_QUIZ:
+                return new QuizFragment();
+            case TAG_LEARN:
+                return new LearnFragment();
+            case TAG_PROFILE:
+                return new ProfileFragment();
+            case TAG_HOME:
+            default:
+                return new HomeFragment();
+        }
+    }
+
+    private String tagForMenuId(int menuId) {
+        if (menuId == R.id.nav_flashcards) {
+            return TAG_FLASHCARDS;
+        } else if (menuId == R.id.nav_quiz) {
+            return TAG_QUIZ;
+        } else if (menuId == R.id.nav_learn) {
+            return TAG_LEARN;
+        } else if (menuId == R.id.nav_profile) {
+            return TAG_PROFILE;
+        }
+        return TAG_HOME;
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(KEY_ACTIVE_TAG, activeTag);
     }
 }

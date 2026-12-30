@@ -42,4 +42,16 @@
         <item name="chipStrokeWidth">0dp</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.Pill</item>
     </style>
+
+    <style name="Widget.Cardora.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/md_theme_light_surfaceContainerLow</item>
+        <item name="itemIconTint">@color/selector_bottom_nav</item>
+        <item name="itemTextColor">@color/selector_bottom_nav</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Cardora.BottomNavigation.ActiveIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Cardora.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/md_theme_light_primaryContainer</item>
+    </style>
 </resources>
