@@ -237,4 +237,20 @@ public class CardoraDatabaseTest {
         // Clearing filters returns all 42 cards
         assertEquals(42, flashcardRepo.searchFlashcards("", "ALL").size());
     }
+
+    @Test
+    public void quizHistoryPersistsAcrossMultipleSessions() {
+        long s1 = quizRepo.recordScore("ALL", 4, 5);
+        long s2 = quizRepo.recordScore("Easy", 5, 5);
+        assertTrue(s1 > 0 && s2 > 0);
+
+        dbHelper.close();
+        CardoraDbHelper reopened = new CardoraDbHelper(context);
+        QuizRepository reopenedQuizRepo = new QuizRepository(reopened);
+
+        List<QuizScore> history = reopenedQuizRepo.getAllScores();
+        assertEquals(2, history.size());
+        assertEquals(9, reopenedQuizRepo.getTotalCorrectAnswers());
+        reopened.close();
+    }
 }

@@ -89,10 +89,15 @@ public class MainViewModel extends AndroidViewModel {
     public void recordQuizAnswer(String categoryId, boolean isCorrect) {
         Integer attempted = quizAttemptedCount.getValue();
         quizAttemptedCount.setValue((attempted != null ? attempted : 0) + 1);
-        quizRepository.recordScore(categoryId, isCorrect ? 1 : 0, 1);
         if (isCorrect) {
+            Integer currentCorrect = quizCorrectCount.getValue();
+            quizCorrectCount.setValue((currentCorrect != null ? currentCorrect : 0) + 1);
             progressRepository.incrementAchievementProgress("ach-quiz-starter", 1);
         }
+    }
+
+    public void saveCompletedQuizSession(String scope, int correctCount, int totalCount) {
+        quizRepository.recordScore(scope, correctCount, totalCount);
         quizCorrectCount.setValue(quizRepository.getTotalCorrectAnswers());
     }
 

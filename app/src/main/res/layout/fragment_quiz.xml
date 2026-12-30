@@ -75,6 +75,15 @@
                 android:textColor="@color/md_theme_light_onTertiaryContainer"
                 tools:text="Score: 0 / 0" />
 
+            <TextView
+                android:id="@+id/tvQuizAccuracy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorSecondary"
+                tools:text="Accuracy: 0%" />
+
             <View
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -102,6 +111,7 @@
 
         <!-- Question Card -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardQuizQuestion"
             style="@style/Widget.Cardora.Card.Elevated"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -204,6 +214,79 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_lg"
             android:text="@string/action_next_question" />
+
+        <!-- Final Quiz Results Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutQuizResults"
+            style="@style/Widget.Cardora.Card.Elevated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_cardora_hero_gradient"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_xl">
+
+                <TextView
+                    android:id="@+id/tvResultsTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_results_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/md_theme_light_onPrimaryContainer" />
+
+                <TextView
+                    android:id="@+id/tvResultsSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:gravity="center"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/md_theme_light_onPrimaryContainer"
+                    tools:text="You answered 4 out of 5 correctly (80% accuracy)." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNewQuiz"
+                    style="@style/Widget.Cardora.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:text="@string/action_new_quiz" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Quiz History Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:text="@string/quiz_history_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnBackground" />
+
+        <TextView
+            android:id="@+id/tvQuizHistoryEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/quiz_history_empty"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvQuizHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:nestedScrollingEnabled="false" />
 
     </LinearLayout>
 

@@ -143,17 +143,28 @@ public class MainActivityUiTest {
     @Test
     public void quizScreenDisplaysFourOptionsDifficultyAndExplanation() {
         onView(withId(R.id.nav_quiz)).perform(click());
-        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 42"))));
+        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 5"))));
         onView(withId(R.id.progressQuiz)).check(matches(isDisplayed()));
         onView(withId(R.id.chipQuizDifficulty)).check(matches(isDisplayed()));
         onView(withId(R.id.btnOption1)).check(matches(withText(containsString("A. "))));
         onView(withId(R.id.btnOption4)).check(matches(withText(containsString("D. "))));
 
-        onView(withId(R.id.btnOption1)).perform(click());
-        onView(withId(R.id.layoutQuizFeedbackBox)).check(matches(isDisplayed()));
-        onView(withId(R.id.tvQuizExplanation)).check(matches(isDisplayed()));
+        // Answer all 5 questions in the session
+        for (int i = 0; i < 5; i++) {
+            onView(withId(R.id.btnOption1)).perform(scrollTo(), click());
+            onView(withId(R.id.layoutQuizFeedbackBox)).check(matches(isDisplayed()));
+            onView(withId(R.id.tvQuizExplanation)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnNextQuestion)).perform(scrollTo(), click());
+        }
 
-        onView(withId(R.id.btnNextQuestion)).perform(scrollTo(), click());
-        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 2 of 42"))));
+        // Verify Final Results card and Quiz History
+        onView(withId(R.id.layoutQuizResults)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvResultsSummary)).check(matches(withText(containsString("accuracy"))));
+        onView(withId(R.id.rvQuizHistory)).check(matches(isDisplayed()));
+
+        // Start a new quiz session
+        onView(withId(R.id.btnNewQuiz)).perform(scrollTo(), click());
+        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 5"))));
+        onView(withId(R.id.tvQuizScore)).check(matches(withText(containsString("Score: 0 / 0"))));
     }
 }

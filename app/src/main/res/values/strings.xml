@@ -63,6 +63,14 @@
     <string name="quiz_correct">Correct! Well done.</string>
     <string name="quiz_incorrect">Not quite — keep exploring!</string>
     <string name="action_next_question">Next Question</string>
+    <string name="action_view_results">View Results</string>
+    <string name="action_new_quiz">Start New Quiz</string>
+    <string name="quiz_accuracy_format">Accuracy: %1$d%%</string>
+    <string name="quiz_results_title">Quiz Complete!</string>
+    <string name="quiz_results_summary_format">You answered %1$d out of %2$d correctly (%3$d%% accuracy).</string>
+    <string name="quiz_history_title">Quiz History</string>
+    <string name="quiz_history_empty">Complete a quiz session to see your history.</string>
+    <string name="quiz_history_item_format">%1$d / %2$d (%3$d%%)</string>
 
     <!-- Learn -->
     <string name="learn_title">Cultural Decks</string>
