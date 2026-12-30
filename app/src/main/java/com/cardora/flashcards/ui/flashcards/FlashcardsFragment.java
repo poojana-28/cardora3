@@ -125,6 +125,14 @@ public class FlashcardsFragment extends Fragment {
                 getString(R.string.flashcard_counter_format, currentIndex + 1, cards.size()));
         binding.chipFlashcardRegion.setText(card.getRegion() + " • " + card.getCategory());
 
+        if (!card.getImageResName().isEmpty()) {
+            int resId = requireContext().getResources().getIdentifier(
+                    card.getImageResName(), "drawable", requireContext().getPackageName());
+            if (resId != 0) {
+                binding.ivFlashcardImage.setImageResource(resId);
+            }
+        }
+
         if (isFlipped) {
             binding.tvFlashcardMain.setText(card.getMeaning());
             binding.tvFlashcardSub.setText(card.getCulturalNote());

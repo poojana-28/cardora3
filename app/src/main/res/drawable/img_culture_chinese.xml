@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FCE7F3"
+        android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
+    <!-- Lantern inspired Chinese cultural emblem -->
+    <path
+        android:fillColor="#3F51B5"
+        android:pathData="M42,20 L54,20 L54,26 L42,26 Z M42,66 L54,66 L54,72 L42,72 Z" />
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M48,26 C64,26 70,36 70,46 C70,56 64,66 48,66 C32,66 26,56 26,46 C26,36 32,26 48,26 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M46,72 L50,72 L50,82 L46,82 Z" />
+</vector>

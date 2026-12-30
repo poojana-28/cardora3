@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
+    <!-- Geometric Kente / Sun inspired African cultural emblem -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M48,18 L74,48 L48,78 L22,48 Z" />
+    <path
+        android:fillColor="#5B3CC4"
+        android:pathData="M48,28 L64,48 L48,68 L32,48 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M48,38 L56,48 L48,58 L40,48 Z" />
+</vector>

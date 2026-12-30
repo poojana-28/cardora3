@@ -46,6 +46,14 @@
             android:orientation="vertical"
             android:padding="@dimen/spacing_xl">
 
+            <ImageView
+                android:id="@+id/ivFlashcardImage"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:contentDescription="@string/flashcards_title"
+                tools:src="@drawable/img_culture_indian" />
+
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFlashcardRegion"
                 style="@style/Widget.Cardora.Chip.Category"

@@ -13,6 +13,7 @@ public final class CulturalCard {
     private final String pronunciation;
     private final String meaning;
     private final String culturalNote;
+    private final String imageResName;
 
     public CulturalCard(
             String id,
@@ -22,7 +23,7 @@ public final class CulturalCard {
             String pronunciation,
             String meaning,
             String culturalNote) {
-        this(id, "", region, category, term, pronunciation, meaning, culturalNote);
+        this(id, "", region, category, term, pronunciation, meaning, culturalNote, "");
     }
 
     public CulturalCard(
@@ -34,6 +35,19 @@ public final class CulturalCard {
             String pronunciation,
             String meaning,
             String culturalNote) {
+        this(id, categoryId, region, category, term, pronunciation, meaning, culturalNote, "");
+    }
+
+    public CulturalCard(
+            String id,
+            String categoryId,
+            String region,
+            String category,
+            String term,
+            String pronunciation,
+            String meaning,
+            String culturalNote,
+            String imageResName) {
         this.id = id;
         this.categoryId = categoryId;
         this.region = region;
@@ -42,6 +56,7 @@ public final class CulturalCard {
         this.pronunciation = pronunciation;
         this.meaning = meaning;
         this.culturalNote = culturalNote;
+        this.imageResName = imageResName != null ? imageResName : "";
     }
 
     public String getId() {
@@ -74,5 +89,9 @@ public final class CulturalCard {
 
     public String getCulturalNote() {
         return culturalNote;
+    }
+
+    public String getImageResName() {
+        return imageResName;
     }
 }

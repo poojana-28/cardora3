@@ -234,6 +234,7 @@ public class FlashcardRepository {
         cv.put(FlashcardEntry.COL_PRONUNCIATION, card.getPronunciation());
         cv.put(FlashcardEntry.COL_MEANING, card.getMeaning());
         cv.put(FlashcardEntry.COL_CULTURAL_NOTE, card.getCulturalNote());
+        cv.put(FlashcardEntry.COL_IMAGE_RES_NAME, card.getImageResName());
         return cv;
     }
 
@@ -255,7 +256,8 @@ public class FlashcardRepository {
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_TERM)),
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_PRONUNCIATION)),
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_MEANING)),
-                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_CULTURAL_NOTE))
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_CULTURAL_NOTE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_IMAGE_RES_NAME))
         );
     }
 }

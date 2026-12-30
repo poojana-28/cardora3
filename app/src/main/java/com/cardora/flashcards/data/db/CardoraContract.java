@@ -11,7 +11,7 @@ public final class CardoraContract {
     }
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
 
     public static final class CategoryEntry implements BaseColumns {
         public static final String TABLE_NAME = "categories";
@@ -31,6 +31,7 @@ public final class CardoraContract {
         public static final String COL_PRONUNCIATION = "pronunciation";
         public static final String COL_MEANING = "meaning";
         public static final String COL_CULTURAL_NOTE = "cultural_note";
+        public static final String COL_IMAGE_RES_NAME = "image_res_name";
     }
 
     public static final class BookmarkEntry implements BaseColumns {

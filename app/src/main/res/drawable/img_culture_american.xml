@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#EDE9FE"
+        android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
+    <!-- Star & Horizon inspired American heritage emblem -->
+    <path
+        android:fillColor="#5B3CC4"
+        android:pathData="M48,20 L54,38 L73,38 L58,49 L64,67 L48,56 L32,67 L38,49 L23,38 L42,38 Z" />
+    <path
+        android:fillColor="#8E6CEF"
+        android:pathData="M24,72 L72,72 L72,76 L24,76 Z" />
+</vector>

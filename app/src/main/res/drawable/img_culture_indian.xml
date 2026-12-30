@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FFF0E0"
+        android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
+    <!-- Diya / Lotus inspired Indian heritage emblem -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M48,18 C54,28 54,36 48,42 C42,36 42,28 48,18 Z" />
+    <path
+        android:fillColor="#5B3CC4"
+        android:pathData="M24,52 Q48,74 72,52 Q60,46 48,48 Q36,46 24,52 Z" />
+    <path
+        android:fillColor="#8E6CEF"
+        android:pathData="M30,56 Q48,68 66,56 Q48,62 30,56 Z" />
+</vector>

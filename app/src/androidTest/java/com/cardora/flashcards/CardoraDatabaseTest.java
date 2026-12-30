@@ -61,9 +61,18 @@ public class CardoraDatabaseTest {
 
     @Test
     public void databaseInitializesWithSeededOfflineData() {
-        assertFalse(flashcardRepo.getAllCategories().isEmpty());
-        assertFalse(flashcardRepo.getAllFlashcards().isEmpty());
-        assertFalse(quizRepo.getAllQuestions().isEmpty());
+        assertEquals(6, flashcardRepo.getAllCategories().size());
+        List<CulturalCard> allCards = flashcardRepo.getAllFlashcards();
+        assertTrue("Expected at least 40 flashcards, found " + allCards.size(),
+                allCards.size() >= 40);
+        for (CulturalCard card : allCards) {
+            assertFalse(card.getTerm().isEmpty());
+            assertFalse(card.getMeaning().isEmpty());
+            assertFalse(card.getCulturalNote().isEmpty());
+            assertFalse(card.getCategory().isEmpty());
+            assertFalse(card.getImageResName().isEmpty());
+        }
+        assertTrue(quizRepo.getAllQuestions().size() >= 12);
         assertFalse(progressRepo.getAllAchievements().isEmpty());
     }
 
@@ -104,30 +113,30 @@ public class CardoraDatabaseTest {
 
     @Test
     public void bookmarksCrudWorks() {
-        assertFalse(flashcardRepo.isBookmarked("jp-1"));
-        assertTrue(flashcardRepo.toggleBookmark("jp-1"));
-        assertTrue(flashcardRepo.isBookmarked("jp-1"));
+        assertFalse(flashcardRepo.isBookmarked("in-1"));
+        assertTrue(flashcardRepo.toggleBookmark("in-1"));
+        assertTrue(flashcardRepo.isBookmarked("in-1"));
         assertEquals(1, flashcardRepo.getAllBookmarks().size());
 
-        assertFalse(flashcardRepo.toggleBookmark("jp-1"));
-        assertFalse(flashcardRepo.isBookmarked("jp-1"));
+        assertFalse(flashcardRepo.toggleBookmark("in-1"));
+        assertFalse(flashcardRepo.isBookmarked("in-1"));
         assertTrue(flashcardRepo.getAllBookmarks().isEmpty());
     }
 
     @Test
     public void quizQuestionsAndScoresCrudWorks() {
         QuizQuestion question = new QuizQuestion(
-                "q-test", "deck-japan", "What is Ikigai?",
+                "q-test", "deck-japanese", "What is Ikigai?",
                 "Reason for being", "Tea bowl", "Winter festival", 0);
         assertTrue(quizRepo.insertQuestion(question));
 
         QuizQuestion updated = new QuizQuestion(
-                "q-test", "deck-japan", "What does Ikigai mean?",
+                "q-test", "deck-japanese", "What does Ikigai mean?",
                 "Reason for being", "Tea bowl", "Winter festival", 0);
         assertEquals(1, quizRepo.updateQuestion(updated));
-        assertTrue(quizRepo.getQuestionsByCategory("deck-japan").size() >= 2);
+        assertTrue(quizRepo.getQuestionsByCategory("deck-japanese").size() >= 2);
 
-        long scoreId = quizRepo.recordScore("deck-japan", 2, 3);
+        long scoreId = quizRepo.recordScore("deck-japanese", 2, 3);
         assertTrue(scoreId > 0);
         List<QuizScore> scores = quizRepo.getAllScores();
         assertEquals(1, scores.size());
@@ -139,11 +148,11 @@ public class CardoraDatabaseTest {
 
     @Test
     public void progressAndAchievementsCrudWorks() {
-        StudyProgress first = progressRepo.recordCardReview("jp-1", false);
+        StudyProgress first = progressRepo.recordCardReview("in-1", false);
         assertEquals(1, first.getTimesReviewed());
         assertFalse(first.isMastered());
 
-        StudyProgress second = progressRepo.recordCardReview("jp-1", true);
+        StudyProgress second = progressRepo.recordCardReview("in-1", true);
         assertEquals(2, second.getTimesReviewed());
         assertTrue(second.isMastered());
 
@@ -151,7 +160,7 @@ public class CardoraDatabaseTest {
         assertNotNull(ach);
         assertTrue(ach.isUnlocked());
 
-        assertEquals(1, progressRepo.deleteProgress("jp-1"));
-        assertNull(progressRepo.getProgressForCard("jp-1"));
+        assertEquals(1, progressRepo.deleteProgress("in-1"));
+        assertNull(progressRepo.getProgressForCard("in-1"));
     }
 }
