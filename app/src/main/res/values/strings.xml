@@ -13,6 +13,17 @@
     <!-- Home -->
     <string name="welcome_title">Explore World Cultures</string>
     <string name="welcome_description">Discover traditions, greetings, proverbs, and heritage through interactive cultural flashcards.</string>
+    <string name="daily_fact_badge">Daily Cultural Fact</string>
+    <string name="section_categories">Cultural Categories</string>
+    <string name="section_stats">Learning Statistics</string>
+    <string name="section_featured">Featured Cards</string>
+    <string name="section_shortcuts">Quick Shortcuts</string>
+    <string name="stat_total_cards">Total Cards</string>
+    <string name="stat_bookmarks">Bookmarked</string>
+    <string name="shortcut_flashcards">Flashcards</string>
+    <string name="shortcut_quiz">Cultural Quiz</string>
+    <string name="shortcut_learn">All Decks</string>
+    <string name="shortcut_profile">Profile</string>
     <string name="featured_badge">Featured Card</string>
     <string name="sample_card_region">Japan • Etiquette</string>
     <string name="sample_card_term">Omotenashi (おもてなし)</string>
