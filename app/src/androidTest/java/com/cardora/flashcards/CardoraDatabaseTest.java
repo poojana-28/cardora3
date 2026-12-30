@@ -13,12 +13,16 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.cardora.flashcards.data.db.CardoraContract;
 import com.cardora.flashcards.data.db.CardoraDbHelper;
+import com.cardora.flashcards.data.repository.ArticleRepository;
+import com.cardora.flashcards.data.repository.ChallengeRepository;
 import com.cardora.flashcards.data.repository.FlashcardRepository;
 import com.cardora.flashcards.data.repository.ProgressRepository;
 import com.cardora.flashcards.data.repository.QuizRepository;
 import com.cardora.flashcards.model.Achievement;
 import com.cardora.flashcards.model.Category;
+import com.cardora.flashcards.model.CulturalArticle;
 import com.cardora.flashcards.model.CulturalCard;
+import com.cardora.flashcards.model.DailyChallenge;
 import com.cardora.flashcards.model.QuizQuestion;
 import com.cardora.flashcards.model.QuizScore;
 import com.cardora.flashcards.model.StudyProgress;
@@ -252,5 +256,69 @@ public class CardoraDatabaseTest {
         assertEquals(2, history.size());
         assertEquals(9, reopenedQuizRepo.getTotalCorrectAnswers());
         reopened.close();
+    }
+
+    @Test
+    public void dailyChallengesPreventIncorrectCompletionAndPersistRewards() {
+        ChallengeRepository challengeRepo = new ChallengeRepository(dbHelper);
+        List<DailyChallenge> challenges = challengeRepo.getOrCreateTodaysChallenges();
+        assertEquals(3, challenges.size());
+        assertEquals("Easy", challenges.get(0).getDifficulty());
+        assertEquals(50, challenges.get(0).getPointsReward());
+        assertEquals("Medium", challenges.get(1).getDifficulty());
+        assertEquals(100, challenges.get(1).getPointsReward());
+        assertEquals("Hard", challenges.get(2).getDifficulty());
+        assertEquals(150, challenges.get(2).getPointsReward());
+
+        DailyChallenge easy = challenges.get(0);
+        QuizQuestion question = challengeRepo.getQuestionForChallenge(easy);
+        assertNotNull(question);
+
+        // Incorrect answer must NOT mark completed or award points
+        int wrongIndex = (question.getCorrectOptionIndex() + 1) % 4;
+        ChallengeRepository.SubmissionResult wrongResult =
+                challengeRepo.submitChallengeAnswer(easy.getId(), wrongIndex);
+        assertFalse(wrongResult.isCorrect());
+        assertEquals(0, wrongResult.getPointsAwarded());
+        assertFalse(challengeRepo.getChallengeById(easy.getId()).isCompleted());
+        assertEquals(0, challengeRepo.getTotalRewardPoints());
+
+        // Correct answer marks completed and awards points
+        ChallengeRepository.SubmissionResult rightResult =
+                challengeRepo.submitChallengeAnswer(easy.getId(), question.getCorrectOptionIndex());
+        assertTrue(rightResult.isCorrect());
+        assertFalse(rightResult.isAlreadyCompleted());
+        assertEquals(50, rightResult.getPointsAwarded());
+        assertTrue(challengeRepo.getChallengeById(easy.getId()).isCompleted());
+        assertEquals(50, challengeRepo.getTotalRewardPoints());
+
+        // Duplicate submission must NOT award extra points
+        ChallengeRepository.SubmissionResult duplicate =
+                challengeRepo.submitChallengeAnswer(easy.getId(), question.getCorrectOptionIndex());
+        assertTrue(duplicate.isAlreadyCompleted());
+        assertEquals(0, duplicate.getPointsAwarded());
+        assertEquals(50, challengeRepo.getTotalRewardPoints());
+    }
+
+    @Test
+    public void culturalArticlesAreSeededOfflineAndFilterableByCategory() {
+        ArticleRepository articleRepo = new ArticleRepository(dbHelper);
+        List<CulturalArticle> allArticles = articleRepo.getAllArticles();
+        assertEquals(12, allArticles.size());
+
+        for (CulturalArticle article : allArticles) {
+            assertFalse(article.getCountry().isEmpty());
+            assertFalse(article.getTopic().isEmpty());
+            assertFalse(article.getTitle().isEmpty());
+            assertFalse(article.getContent().isEmpty());
+            assertFalse(article.getInterestingFact().isEmpty());
+            assertTrue(article.getReadTimeMinutes() > 0);
+        }
+
+        List<CulturalArticle> japaneseArticles =
+                articleRepo.getArticlesByCategory("deck-japanese");
+        assertEquals(2, japaneseArticles.size());
+        assertEquals("Japan", japaneseArticles.get(0).getCountry());
+        assertNotNull(articleRepo.getArticleById("art-in-1"));
     }
 }

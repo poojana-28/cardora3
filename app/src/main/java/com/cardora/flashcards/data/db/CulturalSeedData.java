@@ -4,6 +4,7 @@ import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.cardora.flashcards.data.db.CardoraContract.AchievementEntry;
+import com.cardora.flashcards.data.db.CardoraContract.ArticleEntry;
 import com.cardora.flashcards.data.db.CardoraContract.CategoryEntry;
 import com.cardora.flashcards.data.db.CardoraContract.FlashcardEntry;
 import com.cardora.flashcards.data.db.CardoraContract.QuizQuestionEntry;
@@ -30,6 +31,7 @@ public final class CulturalSeedData {
             seedAmericanFlashcards(db);
             seedQuizQuestions(db);
             seedAchievements(db);
+            seedArticles(db);
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
@@ -568,6 +570,92 @@ public final class CulturalSeedData {
                 "Review 20 cultural flashcards across world traditions.", 20);
     }
 
+    private static void seedArticles(SQLiteDatabase db) {
+        insertArticle(db, "art-in-1", "deck-indian", "India", "Festivals & Light",
+                "The Symbolism of Diwali and Rangoli",
+                "How clay diyas, geometric threshold art, and shared sweets illuminate homes across India.",
+                "Diwali, celebrated over five days across India and the global diaspora, honors the victory of light over darkness and knowledge over ignorance.\n\nFamilies clean and decorate their homes with clay oil lamps called diyas and create intricate rangoli patterns at doorsteps using colored rice flour, sand, and marigold petals. Beyond visual beauty, rangoli welcomes guests and symbolizes harmony between households and nature.",
+                "In Southern India, traditional kolam (rangoli) made with rice flour also feeds ants and small birds as an act of daily compassion.",
+                3, "img_culture_indian");
+
+        insertArticle(db, "art-in-2", "deck-indian", "India", "Textiles & Craft",
+                "Handloom Heritage: From Banarasi to Kanjeevaram",
+                "Explore centuries-old silk weaving traditions and regional motifs passed through artisan families.",
+                "India's handloom textiles reflect extraordinary regional diversity. In Varanasi, Banarasi brocades weave gold and silver zari threads into floral and architectural motifs.\n\nIn Tamil Nadu, Kanjeevaram weavers interlock heavy mulberry silk with temple-border designs using three-shuttle techniques, creating heirloom sarees cherished across generations.",
+                "A single handwoven Kanjeevaram silk saree can take 15 to 30 days of meticulous loom work by master weavers.",
+                4, "img_culture_indian");
+
+        insertArticle(db, "art-jp-1", "deck-japanese", "Japan", "Philosophy & Art",
+                "Kintsugi and the Beauty of Resilience",
+                "Why Japanese craftspeople repair broken ceramics with gold instead of hiding the cracks.",
+                "Kintsugi—literally 'golden joinery'—repairs fractured pottery using tree-sap lacquer (urushi) dusted with powdered gold.\n\nRather than discarding a chipped bowl or disguising its damage, Kintsugi highlights the repair lines as a visible record of the vessel's life, embodying the aesthetic of wabi-sabi.",
+                "Traditional Kintsugi uses natural urushi lacquer harvested from the Japanese lacquer tree, taking weeks to cure properly.",
+                3, "img_culture_japanese");
+
+        insertArticle(db, "art-jp-2", "deck-japanese", "Japan", "Food & Seasons",
+                "Washoku: Harmony with the Four Seasons",
+                "Understanding Japan's UNESCO-recognized culinary philosophy of balance and seasonality.",
+                "Washoku emphasizes fresh seasonal ingredients, balanced flavors, and thoughtful presentation on handcrafted tableware.\n\nMeals often pair steamed rice with miso soup and three seasonal side dishes (ichiju-sansai), honoring spring bamboo shoots, summer ayu fish, autumn matsutake, and winter root vegetables.",
+                "In Washoku, even the shape and glaze of ceramic plates are chosen to reflect the current season.",
+                3, "img_culture_japanese");
+
+        insertArticle(db, "art-cn-1", "deck-chinese", "China", "Festivals & Family",
+                "Lunar New Year Traditions and Red Envelopes",
+                "Discover the customs of Chunjie, reunion dinners, and hongbao blessings.",
+                "Chunjie (Chinese New Year) begins on the first new moon of the lunar calendar and centers on family reunion.\n\nOn New Year's Eve, families fold crescent-shaped jiaozi dumplings resembling ancient silver ingots, hang red paper couplets for good fortune, and elders gift red envelopes (hongbao) to younger generations.",
+                "The color red (hong) is believed to ward off misfortune and invite vitality and joy for the coming year.",
+                3, "img_culture_chinese");
+
+        insertArticle(db, "art-cn-2", "deck-chinese", "China", "Art & Discipline",
+                "The Four Treasures of Chinese Calligraphy",
+                "How brush, ink, paper, and inkstone turn written characters into expressive visual art.",
+                "Shufa (calligraphy) has been revered for millennia as both a visual art and a practice of focus and character.\n\nCalligraphers grind solid inksticks with water on a carved inkstone and guide flexible animal-hair brushes across absorbent xuan paper, capturing rhythm and breath in every stroke.",
+                "Master calligraphers often study a single character style for years to balance structure, pressure, and negative space.",
+                4, "img_culture_chinese");
+
+        insertArticle(db, "art-af-1", "deck-african", "South Africa", "Philosophy & Community",
+                "Ubuntu: I Am Because We Are",
+                "How Southern African community philosophy shapes hospitality, justice, and mutual care.",
+                "Ubuntu expresses a worldview in which human dignity and identity are deeply interconnected: a person is a person through other people.\n\nIn everyday life, Ubuntu encourages generosity toward strangers, collective responsibility for elders and children, and restorative dialogue that heals community bonds.",
+                "The word Ubuntu comes from the Nguni Bantu languages of Southern Africa and has inspired global leaders and peacemakers.",
+                3, "img_culture_african");
+
+        insertArticle(db, "art-af-2", "deck-african", "Ghana", "Textiles & Oral History",
+                "Kente Cloth and the Living Memory of Griots",
+                "Reading woven proverbs in Ghanaian Kente and hearing West African history from griots.",
+                "Handwoven by Ashanti and Ewe weavers in Ghana, Kente cloth uses narrow silk and cotton strips stitched into dazzling geometric patterns where every color and motif carries a proverb.\n\nAlongside visual storytelling, West African griots preserve centuries of genealogies, poetry, and history through song and the 21-string kora harp.",
+                "Some Kente patterns were historically reserved for royalty, with gold threads symbolizing serenity and spiritual richness.",
+                4, "img_culture_african");
+
+        insertArticle(db, "art-eu-1", "deck-european", "Italy", "Festivals & Art",
+                "Venetian Masks and Renaissance Fresco",
+                "From the canals of Carnevale di Venezia to permanent lime-plaster wall paintings.",
+                "Venice's Carnevale has enchanted visitors since the 12th century with ornate handcrafted masks that once allowed citizens of every social rank to mingle as equals.\n\nMeanwhile, Renaissance painters mastered buon fresco—applying mineral pigments onto wet lime plaster so the artwork bonded chemically into the architecture itself.",
+                "Because wet plaster dries within hours, fresco artists planned each day's section—called a giornata—with extraordinary precision.",
+                4, "img_culture_european");
+
+        insertArticle(db, "art-eu-2", "deck-european", "Sweden & Denmark", "Lifestyle & Seasons",
+                "Nordic Midsommar and Winter Hygge",
+                "How Northern European cultures celebrate bright summer solstices and cozy winter evenings.",
+                "In Sweden, Midsommar welcomes the longest day of the year with wildflower crowns, maypole dancing, and outdoor feasts.\n\nWhen winter brings short days, Danish and Norwegian communities embrace hygge—cultivating warmth through candlelight, shared pastries, wool blankets, and unhurried conversation.",
+                "In parts of northern Scandinavia, the sun does not set at all during Midsommar—known as the Midnight Sun.",
+                3, "img_culture_european");
+
+        insertArticle(db, "art-am-1", "deck-american", "United States", "Indigenous & Regional Heritage",
+                "The Three Sisters and Intertribal Powwows",
+                "Sustainable Indigenous agriculture and living traditions of dance, drumming, and regalia.",
+                "Across North America, Indigenous nations cultivated the 'Three Sisters'—corn, beans, and squash—together in one mound so each plant nourished the others.\n\nToday, intertribal Powwows bring communities together to honor heritage through hand-crafted regalia, drum circles, and storytelling dances.",
+                "Growing corn, beans, and squash together naturally enriches soil nitrogen while shading out weeds without synthetic fertilizer.",
+                4, "img_culture_american");
+
+        insertArticle(db, "art-am-2", "deck-american", "United States", "Music & Folk Art",
+                "New Orleans Jazz and Gee's Bend Quilts",
+                "Improvisation and resilience in iconic American musical and textile traditions.",
+                "Born in New Orleans, Jazz fused West African polyrhythms, blues expression, and brass instrumentation into an art form defined by spontaneous improvisation.\n\nIn Gee's Bend, Alabama, African American quiltmakers transformed repurposed denim and cotton scraps into bold geometric compositions celebrated in major art museums.",
+                "Early New Orleans brass bands played in neighborhood parades known as 'second lines,' inviting the entire street to dance along.",
+                3, "img_culture_american");
+    }
+
     private static void insertCategory(
             SQLiteDatabase db, String id, String title, String region, String description) {
         ContentValues cv = new ContentValues();
@@ -624,5 +712,23 @@ public final class CulturalSeedData {
         cv.put(AchievementEntry.COL_UNLOCKED, 0);
         cv.put(AchievementEntry.COL_UNLOCKED_AT, 0L);
         db.insert(AchievementEntry.TABLE_NAME, null, cv);
+    }
+
+    private static void insertArticle(
+            SQLiteDatabase db, String id, String categoryId, String country,
+            String topic, String title, String summary, String content,
+            String interestingFact, int readTimeMinutes, String imageResName) {
+        ContentValues cv = new ContentValues();
+        cv.put(ArticleEntry.COL_ID, id);
+        cv.put(ArticleEntry.COL_CATEGORY_ID, categoryId);
+        cv.put(ArticleEntry.COL_COUNTRY, country);
+        cv.put(ArticleEntry.COL_TOPIC, topic);
+        cv.put(ArticleEntry.COL_TITLE, title);
+        cv.put(ArticleEntry.COL_SUMMARY, summary);
+        cv.put(ArticleEntry.COL_CONTENT, content);
+        cv.put(ArticleEntry.COL_INTERESTING_FACT, interestingFact);
+        cv.put(ArticleEntry.COL_READ_TIME, readTimeMinutes);
+        cv.put(ArticleEntry.COL_IMAGE_RES_NAME, imageResName);
+        db.insert(ArticleEntry.TABLE_NAME, null, cv);
     }
 }

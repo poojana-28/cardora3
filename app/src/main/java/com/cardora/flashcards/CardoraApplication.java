@@ -5,6 +5,8 @@ import android.app.Application;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.cardora.flashcards.data.db.CardoraDbHelper;
+import com.cardora.flashcards.data.repository.ArticleRepository;
+import com.cardora.flashcards.data.repository.ChallengeRepository;
 import com.cardora.flashcards.data.repository.FlashcardRepository;
 import com.cardora.flashcards.data.repository.ProgressRepository;
 import com.cardora.flashcards.data.repository.QuizRepository;
@@ -18,6 +20,8 @@ public class CardoraApplication extends Application {
     private FlashcardRepository flashcardRepository;
     private QuizRepository quizRepository;
     private ProgressRepository progressRepository;
+    private ChallengeRepository challengeRepository;
+    private ArticleRepository articleRepository;
 
     @Override
     public void onCreate() {
@@ -27,6 +31,8 @@ public class CardoraApplication extends Application {
         flashcardRepository = new FlashcardRepository(dbHelper);
         quizRepository = new QuizRepository(dbHelper);
         progressRepository = new ProgressRepository(dbHelper);
+        challengeRepository = new ChallengeRepository(dbHelper);
+        articleRepository = new ArticleRepository(dbHelper);
     }
 
     public FlashcardRepository getFlashcardRepository() {
@@ -39,5 +45,13 @@ public class CardoraApplication extends Application {
 
     public ProgressRepository getProgressRepository() {
         return progressRepository;
+    }
+
+    public ChallengeRepository getChallengeRepository() {
+        return challengeRepository;
+    }
+
+    public ArticleRepository getArticleRepository() {
+        return articleRepository;
     }
 }

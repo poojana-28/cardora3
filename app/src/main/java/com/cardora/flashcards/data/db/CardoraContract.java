@@ -11,7 +11,7 @@ public final class CardoraContract {
     }
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 3;
+    public static final int DATABASE_VERSION = 5;
 
     public static final class CategoryEntry implements BaseColumns {
         public static final String TABLE_NAME = "categories";
@@ -79,5 +79,31 @@ public final class CardoraContract {
         public static final String COL_CURRENT_COUNT = "current_count";
         public static final String COL_UNLOCKED = "unlocked";
         public static final String COL_UNLOCKED_AT = "unlocked_at";
+    }
+
+    public static final class DailyChallengeEntry implements BaseColumns {
+        public static final String TABLE_NAME = "daily_challenges";
+        public static final String COL_ID = "id";
+        public static final String COL_CHALLENGE_DATE = "challenge_date";
+        public static final String COL_DIFFICULTY = "difficulty";
+        public static final String COL_QUESTION_ID = "question_id";
+        public static final String COL_POINTS_REWARD = "points_reward";
+        public static final String COL_COMPLETED = "completed";
+        public static final String COL_REWARD_CLAIMED = "reward_claimed";
+        public static final String COL_COMPLETED_AT = "completed_at";
+    }
+
+    public static final class ArticleEntry implements BaseColumns {
+        public static final String TABLE_NAME = "cultural_articles";
+        public static final String COL_ID = "id";
+        public static final String COL_CATEGORY_ID = "category_id";
+        public static final String COL_COUNTRY = "country";
+        public static final String COL_TOPIC = "topic";
+        public static final String COL_TITLE = "title";
+        public static final String COL_SUMMARY = "summary";
+        public static final String COL_CONTENT = "content";
+        public static final String COL_INTERESTING_FACT = "interesting_fact";
+        public static final String COL_READ_TIME = "read_time_minutes";
+        public static final String COL_IMAGE_RES_NAME = "image_res_name";
     }
 }

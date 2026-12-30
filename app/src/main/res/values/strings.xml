@@ -72,10 +72,25 @@
     <string name="quiz_history_empty">Complete a quiz session to see your history.</string>
     <string name="quiz_history_item_format">%1$d / %2$d (%3$d%%)</string>
 
-    <!-- Learn -->
+    <!-- Learn & Daily Challenges -->
     <string name="learn_title">Cultural Decks</string>
     <string name="learn_subtitle">Choose a region or theme to study</string>
     <string name="deck_cards_count_format">%1$d cards</string>
+    <string name="daily_challenges_title">Daily Cultural Challenges</string>
+    <string name="challenge_points_total_format">%1$d pts earned</string>
+    <string name="challenge_reward_format">+%1$d pts</string>
+    <string name="challenge_completed_format">Completed • +%1$d pts</string>
+    <string name="challenge_tap_to_play">Tap to solve today\'s %1$s question</string>
+    <string name="challenge_already_completed">Already completed today! Reward claimed.</string>
+    <string name="challenge_correct_reward">Correct! You earned +%1$d points.</string>
+    <string name="challenge_incorrect_retry">Not quite! Try again to complete this challenge.</string>
+    <string name="action_submit_answer">Submit Answer</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="articles_section_title">Cultural Articles &amp; Facts</string>
+    <string name="articles_section_subtitle">Explore stories, traditions, and facts by country &amp; topic</string>
+    <string name="article_read_time_format">%1$d min read</string>
+    <string name="article_interesting_fact">Interesting Cultural Fact</string>
+    <string name="action_close">Close</string>
 
     <!-- Profile -->
     <string name="profile_title">Your Cultural Journey</string>

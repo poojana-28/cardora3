@@ -5,8 +5,10 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.cardora.flashcards.data.db.CardoraContract.AchievementEntry;
+import com.cardora.flashcards.data.db.CardoraContract.ArticleEntry;
 import com.cardora.flashcards.data.db.CardoraContract.BookmarkEntry;
 import com.cardora.flashcards.data.db.CardoraContract.CategoryEntry;
+import com.cardora.flashcards.data.db.CardoraContract.DailyChallengeEntry;
 import com.cardora.flashcards.data.db.CardoraContract.FlashcardEntry;
 import com.cardora.flashcards.data.db.CardoraContract.QuizQuestionEntry;
 import com.cardora.flashcards.data.db.CardoraContract.QuizScoreEntry;
@@ -106,11 +108,39 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
                 + AchievementEntry.COL_UNLOCKED + " INTEGER NOT NULL DEFAULT 0, "
                 + AchievementEntry.COL_UNLOCKED_AT + " INTEGER NOT NULL DEFAULT 0)");
 
+        db.execSQL("CREATE TABLE " + DailyChallengeEntry.TABLE_NAME + " ("
+                + DailyChallengeEntry.COL_ID + " TEXT PRIMARY KEY, "
+                + DailyChallengeEntry.COL_CHALLENGE_DATE + " TEXT NOT NULL, "
+                + DailyChallengeEntry.COL_DIFFICULTY + " TEXT NOT NULL, "
+                + DailyChallengeEntry.COL_QUESTION_ID + " TEXT NOT NULL, "
+                + DailyChallengeEntry.COL_POINTS_REWARD + " INTEGER NOT NULL, "
+                + DailyChallengeEntry.COL_COMPLETED + " INTEGER NOT NULL DEFAULT 0, "
+                + DailyChallengeEntry.COL_REWARD_CLAIMED + " INTEGER NOT NULL DEFAULT 0, "
+                + DailyChallengeEntry.COL_COMPLETED_AT + " INTEGER NOT NULL DEFAULT 0, "
+                + "FOREIGN KEY(" + DailyChallengeEntry.COL_QUESTION_ID + ") REFERENCES "
+                + QuizQuestionEntry.TABLE_NAME + "(" + QuizQuestionEntry.COL_ID + ") ON DELETE CASCADE)");
+
+        db.execSQL("CREATE TABLE " + ArticleEntry.TABLE_NAME + " ("
+                + ArticleEntry.COL_ID + " TEXT PRIMARY KEY, "
+                + ArticleEntry.COL_CATEGORY_ID + " TEXT NOT NULL, "
+                + ArticleEntry.COL_COUNTRY + " TEXT NOT NULL, "
+                + ArticleEntry.COL_TOPIC + " TEXT NOT NULL, "
+                + ArticleEntry.COL_TITLE + " TEXT NOT NULL, "
+                + ArticleEntry.COL_SUMMARY + " TEXT NOT NULL, "
+                + ArticleEntry.COL_CONTENT + " TEXT NOT NULL, "
+                + ArticleEntry.COL_INTERESTING_FACT + " TEXT NOT NULL, "
+                + ArticleEntry.COL_READ_TIME + " INTEGER NOT NULL DEFAULT 3, "
+                + ArticleEntry.COL_IMAGE_RES_NAME + " TEXT NOT NULL DEFAULT '', "
+                + "FOREIGN KEY(" + ArticleEntry.COL_CATEGORY_ID + ") REFERENCES "
+                + CategoryEntry.TABLE_NAME + "(" + CategoryEntry.COL_ID + ") ON DELETE CASCADE)");
+
         CulturalSeedData.seedAll(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + ArticleEntry.TABLE_NAME);
+        db.execSQL("DROP TABLE IF EXISTS " + DailyChallengeEntry.TABLE_NAME);
         db.execSQL("DROP TABLE IF EXISTS " + AchievementEntry.TABLE_NAME);
         db.execSQL("DROP TABLE IF EXISTS " + StudyProgressEntry.TABLE_NAME);
         db.execSQL("DROP TABLE IF EXISTS " + QuizScoreEntry.TABLE_NAME);

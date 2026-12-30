@@ -167,4 +167,28 @@ public class MainActivityUiTest {
         onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 5"))));
         onView(withId(R.id.tvQuizScore)).check(matches(withText(containsString("Score: 0 / 0"))));
     }
+
+    @Test
+    public void learnScreenDisplaysDailyChallengesAndPoints() {
+        onView(withId(R.id.nav_learn)).perform(click());
+        onView(withId(R.id.rvDailyChallenges)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvChallengeTotalPoints)).check(matches(withText(containsString("pts earned"))));
+        onView(withText("Easy")).check(matches(isDisplayed()));
+        onView(withText("Medium")).check(matches(isDisplayed()));
+        onView(withText("Hard")).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void learnSectionDisplaysArticlesCategoryFilterAndReader() {
+        onView(withId(R.id.nav_learn)).perform(click());
+        onView(withId(R.id.chipGroupLearnCategories)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.rvCulturalArticles)).perform(scrollTo()).check(matches(isDisplayed()));
+
+        // Filter by Japanese category and open article reader
+        onView(withText("Japanese")).perform(scrollTo(), click());
+        onView(withText(containsString("Kintsugi"))).perform(scrollTo(), click());
+        onView(withId(R.id.tvReaderContent)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvReaderFact)).check(matches(isDisplayed()));
+        onView(withText(R.string.action_close)).perform(click());
+    }
 }
