@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">Cardora</string>
     <string name="home_subtitle">Cultural Flashcards</string>
+    <string name="splash_tagline">Explore World Cultures &amp; Heritage</string>
+    <string name="splash_footer">100% Offline Cultural Learning</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
