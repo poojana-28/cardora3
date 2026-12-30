@@ -16,6 +16,7 @@ import com.cardora.flashcards.data.db.CardoraDbHelper;
 import com.cardora.flashcards.data.repository.ArticleRepository;
 import com.cardora.flashcards.data.repository.ChallengeRepository;
 import com.cardora.flashcards.data.repository.FlashcardRepository;
+import com.cardora.flashcards.data.repository.GlobalSearchRepository;
 import com.cardora.flashcards.data.repository.ProgressRepository;
 import com.cardora.flashcards.data.repository.QuizRepository;
 import com.cardora.flashcards.model.Achievement;
@@ -23,6 +24,7 @@ import com.cardora.flashcards.model.Category;
 import com.cardora.flashcards.model.CulturalArticle;
 import com.cardora.flashcards.model.CulturalCard;
 import com.cardora.flashcards.model.DailyChallenge;
+import com.cardora.flashcards.model.GlobalSearchResult;
 import com.cardora.flashcards.model.QuizQuestion;
 import com.cardora.flashcards.model.QuizScore;
 import com.cardora.flashcards.model.StudyProgress;
@@ -379,5 +381,50 @@ public class CardoraDatabaseTest {
         assertTrue(reopenedProgress.getAchievementById("ach-daily-champion").isUnlocked());
         assertTrue(reopenedProgress.getAchievementById("ach-collector").isUnlocked());
         reopened.close();
+    }
+
+    @Test
+    public void globalSearchFindsFlashcardsCategoriesFactsAndArticles() {
+        GlobalSearchRepository searchRepo = new GlobalSearchRepository(dbHelper);
+
+        // Empty / whitespace queries return empty list
+        assertTrue(searchRepo.searchAll("").isEmpty());
+        assertTrue(searchRepo.searchAll("   ").isEmpty());
+
+        // "Kintsugi" matches flashcard, cultural fact, and article
+        List<GlobalSearchResult> kintsugiResults = searchRepo.searchAll("Kintsugi");
+        boolean hasFlashcard = false;
+        boolean hasArticle = false;
+        for (GlobalSearchResult r : kintsugiResults) {
+            if (r.getType() == GlobalSearchResult.ResultType.FLASHCARD) {
+                hasFlashcard = true;
+            } else if (r.getType() == GlobalSearchResult.ResultType.ARTICLE) {
+                hasArticle = true;
+            }
+        }
+        assertTrue(hasFlashcard);
+        assertTrue(hasArticle);
+
+        // "Japanese" matches category
+        List<GlobalSearchResult> categoryResults = searchRepo.searchAll("Japanese");
+        boolean hasCategory = false;
+        for (GlobalSearchResult r : categoryResults) {
+            if (r.getType() == GlobalSearchResult.ResultType.CATEGORY) {
+                hasCategory = true;
+                break;
+            }
+        }
+        assertTrue(hasCategory);
+
+        // "kolam" matches cultural fact from article
+        List<GlobalSearchResult> factResults = searchRepo.searchAll("kolam");
+        boolean hasFact = false;
+        for (GlobalSearchResult r : factResults) {
+            if (r.getType() == GlobalSearchResult.ResultType.CULTURAL_FACT) {
+                hasFact = true;
+                break;
+            }
+        }
+        assertTrue(hasFact);
     }
 }

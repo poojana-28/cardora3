@@ -211,4 +211,26 @@ public class MainActivityUiTest {
                 .check(matches(withText(containsString("of 6 unlocked"))));
         onView(withId(R.id.rvProfileAchievements)).perform(scrollTo()).check(matches(isDisplayed()));
     }
+
+    @Test
+    public void globalSearchHandlesEmptyInputAndNavigatesToResults() {
+        onView(withId(R.id.action_global_search)).perform(click());
+        onView(withId(R.id.tvGlobalSearchEmptyMessage))
+                .check(matches(withText(R.string.global_search_prompt)));
+
+        // Non-matching query shows empty-results state with clear button
+        onView(withId(R.id.etGlobalSearch))
+                .perform(replaceText("zzzz_no_match"), closeSoftKeyboard());
+        onView(withId(R.id.tvGlobalSearchEmptyMessage))
+                .check(matches(withText(R.string.global_search_no_results)));
+        onView(withId(R.id.btnClearGlobalSearch)).perform(click());
+        onView(withId(R.id.tvGlobalSearchEmptyMessage))
+                .check(matches(withText(R.string.global_search_prompt)));
+
+        // Search for "Kintsugi" and verify results appear
+        onView(withId(R.id.etGlobalSearch))
+                .perform(replaceText("Kintsugi"), closeSoftKeyboard());
+        onView(withId(R.id.tvGlobalSearchCount)).check(matches(isDisplayed()));
+        onView(withId(R.id.rvGlobalSearchResults)).check(matches(isDisplayed()));
+    }
 }

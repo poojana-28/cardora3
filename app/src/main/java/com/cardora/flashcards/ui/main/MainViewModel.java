@@ -27,6 +27,7 @@ public class MainViewModel extends AndroidViewModel {
 
     private final MutableLiveData<Integer> selectedTabId = new MutableLiveData<>(R.id.nav_home);
     private final MutableLiveData<Boolean> openBookmarksEvent = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> openGlobalSearchEvent = new MutableLiveData<>(false);
     private final MutableLiveData<String> selectedDeckId = new MutableLiveData<>();
     private final MutableLiveData<Integer> cardsReviewedCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> quizCorrectCount = new MutableLiveData<>(0);
@@ -51,6 +52,7 @@ public class MainViewModel extends AndroidViewModel {
 
     public void navigateToTab(int menuItemId) {
         openBookmarksEvent.setValue(false);
+        openGlobalSearchEvent.setValue(false);
         Integer current = selectedTabId.getValue();
         if (current == null || current != menuItemId) {
             selectedTabId.setValue(menuItemId);
@@ -62,7 +64,17 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     public void openBookmarksScreen() {
+        openGlobalSearchEvent.setValue(false);
         openBookmarksEvent.setValue(true);
+    }
+
+    public LiveData<Boolean> getOpenGlobalSearchEvent() {
+        return openGlobalSearchEvent;
+    }
+
+    public void openGlobalSearchScreen() {
+        openBookmarksEvent.setValue(false);
+        openGlobalSearchEvent.setValue(true);
     }
 
     public LiveData<String> getSelectedDeckId() {

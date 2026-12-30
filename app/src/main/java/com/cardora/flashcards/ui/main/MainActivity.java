@@ -1,6 +1,8 @@
 package com.cardora.flashcards.ui.main;
 
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -18,6 +20,7 @@ import com.cardora.flashcards.ui.home.HomeFragment;
 import com.cardora.flashcards.ui.learn.LearnFragment;
 import com.cardora.flashcards.ui.profile.ProfileFragment;
 import com.cardora.flashcards.ui.quiz.QuizFragment;
+import com.cardora.flashcards.ui.search.GlobalSearchFragment;
 
 /**
  * Main host activity managing bottom navigation across Home, Flashcards, Quiz, Learn,
@@ -32,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG_LEARN = "tab_learn";
     private static final String TAG_PROFILE = "tab_profile";
     private static final String TAG_BOOKMARKS = "tab_bookmarks";
+    private static final String TAG_GLOBAL_SEARCH = "tab_global_search";
 
     private ActivityMainBinding binding;
     private MainViewModel mainViewModel;
@@ -65,7 +69,7 @@ public class MainActivity extends AppCompatActivity {
             if (tabId != null) {
                 if (binding.bottomNavigation.getSelectedItemId() != tabId) {
                     binding.bottomNavigation.setSelectedItemId(tabId);
-                } else if (TAG_BOOKMARKS.equals(activeTag)) {
+                } else if (TAG_BOOKMARKS.equals(activeTag) || TAG_GLOBAL_SEARCH.equals(activeTag)) {
                     switchToTag(tagForMenuId(tabId));
                 }
             }
@@ -76,6 +80,27 @@ public class MainActivity extends AppCompatActivity {
                 switchToTag(TAG_BOOKMARKS);
             }
         });
+
+        mainViewModel.getOpenGlobalSearchEvent().observe(this, shouldOpen -> {
+            if (Boolean.TRUE.equals(shouldOpen)) {
+                switchToTag(TAG_GLOBAL_SEARCH);
+            }
+        });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main_toolbar, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_global_search) {
+            mainViewModel.openGlobalSearchScreen();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void switchToTag(@NonNull String targetTag) {
@@ -111,6 +136,8 @@ public class MainActivity extends AppCompatActivity {
                 return new ProfileFragment();
             case TAG_BOOKMARKS:
                 return new BookmarksFragment();
+            case TAG_GLOBAL_SEARCH:
+                return new GlobalSearchFragment();
             case TAG_HOME:
             default:
                 return new HomeFragment();

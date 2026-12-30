@@ -124,4 +124,14 @@
     <string name="status_in_progress">In Progress</string>
     <string name="action_remove_bookmark">Remove Bookmark</string>
     <string name="bookmarks_empty_message">No flashcards match this status yet.</string>
+
+    <!-- Global Search -->
+    <string name="action_global_search">Search Cardora</string>
+    <string name="global_search_title">Global Search</string>
+    <string name="global_search_subtitle">Search flashcards, categories, cultural facts &amp; articles</string>
+    <string name="global_search_hint">Search any culture, festival, term, or fact…</string>
+    <string name="global_search_prompt">Type a keyword to search across all cultural content.</string>
+    <string name="global_search_no_results">No matching results found for your search.</string>
+    <string name="global_search_count_format">%1$d results found</string>
+    <string name="action_clear_search">Clear Search</string>
 </resources>

@@ -8,6 +8,7 @@ import com.cardora.flashcards.data.db.CardoraDbHelper;
 import com.cardora.flashcards.data.repository.ArticleRepository;
 import com.cardora.flashcards.data.repository.ChallengeRepository;
 import com.cardora.flashcards.data.repository.FlashcardRepository;
+import com.cardora.flashcards.data.repository.GlobalSearchRepository;
 import com.cardora.flashcards.data.repository.ProgressRepository;
 import com.cardora.flashcards.data.repository.QuizRepository;
 
@@ -22,6 +23,7 @@ public class CardoraApplication extends Application {
     private ProgressRepository progressRepository;
     private ChallengeRepository challengeRepository;
     private ArticleRepository articleRepository;
+    private GlobalSearchRepository globalSearchRepository;
 
     @Override
     public void onCreate() {
@@ -33,6 +35,7 @@ public class CardoraApplication extends Application {
         progressRepository = new ProgressRepository(dbHelper);
         challengeRepository = new ChallengeRepository(dbHelper);
         articleRepository = new ArticleRepository(dbHelper);
+        globalSearchRepository = new GlobalSearchRepository(dbHelper);
     }
 
     public FlashcardRepository getFlashcardRepository() {
@@ -53,5 +56,9 @@ public class CardoraApplication extends Application {
 
     public ArticleRepository getArticleRepository() {
         return articleRepository;
+    }
+
+    public GlobalSearchRepository getGlobalSearchRepository() {
+        return globalSearchRepository;
     }
 }
