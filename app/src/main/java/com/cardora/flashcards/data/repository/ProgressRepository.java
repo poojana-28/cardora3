@@ -86,6 +86,18 @@ public class ProgressRepository {
         return 0;
     }
 
+    public int getUniqueStudiedCardsCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COUNT(*) FROM " + StudyProgressEntry.TABLE_NAME
+                        + " WHERE " + StudyProgressEntry.COL_TIMES_REVIEWED + " > 0", null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
     public int deleteProgress(String cardId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         return db.delete(StudyProgressEntry.TABLE_NAME,

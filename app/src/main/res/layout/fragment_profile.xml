@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -14,6 +16,7 @@
             android:id="@+id/profileHeader"
             layout="@layout/view_section_header" />
 
+        <!-- Learner Hero & Overall Learning Progress -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Cardora.Card.Elevated"
             android:layout_width="match_parent"
@@ -44,10 +47,54 @@
                     android:textAppearance="?attr/textAppearanceLabelLarge"
                     android:textColor="?attr/colorPrimary" />
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_overall_progress_title"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="@color/md_theme_light_onPrimaryContainer" />
+
+                    <TextView
+                        android:id="@+id/tvOverallProgressPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorPrimary"
+                        tools:text="12%" />
+
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressOverallLearning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    app:indicatorColor="?attr/colorPrimary"
+                    app:trackColor="@color/md_theme_light_surfaceContainerLowest"
+                    app:trackCornerRadius="@dimen/radius_pill" />
+
+                <TextView
+                    android:id="@+id/tvOverallProgressDetail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/md_theme_light_onPrimaryContainer"
+                    tools:text="5 of 42 cultural cards studied" />
+
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Row 1: Studied Cards & Completed Quizzes -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -63,7 +110,7 @@
                 android:layout_weight="1" />
 
             <include
-                android:id="@+id/statQuizCorrect"
+                android:id="@+id/statCompletedQuizzes"
                 layout="@layout/view_stat_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -72,6 +119,7 @@
 
         </LinearLayout>
 
+        <!-- Row 2: Correct & Incorrect Answers -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -79,7 +127,7 @@
             android:orientation="horizontal">
 
             <include
-                android:id="@+id/statDecksAvailable"
+                android:id="@+id/statQuizCorrect"
                 layout="@layout/view_stat_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -87,7 +135,32 @@
                 android:layout_weight="1" />
 
             <include
-                android:id="@+id/statDailyStreak"
+                android:id="@+id/statQuizIncorrect"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <!-- Row 3: Accuracy & Challenge Points -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/statQuizAccuracy"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/statChallengePoints"
                 layout="@layout/view_stat_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

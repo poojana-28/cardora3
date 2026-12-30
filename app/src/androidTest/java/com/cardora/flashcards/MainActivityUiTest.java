@@ -191,4 +191,20 @@ public class MainActivityUiTest {
         onView(withId(R.id.tvReaderFact)).check(matches(isDisplayed()));
         onView(withText(R.string.action_close)).perform(click());
     }
+
+    @Test
+    public void profileScreenDisplaysSqliteStatisticsAndUpdatesProgress() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.btnFlipCard)).perform(click());
+
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.progressOverallLearning)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvOverallProgressDetail))
+                .check(matches(withText(containsString("of 42 cultural cards studied"))));
+        onView(withId(R.id.statCardsReviewed)).check(matches(isDisplayed()));
+        onView(withId(R.id.statCompletedQuizzes)).check(matches(isDisplayed()));
+        onView(withId(R.id.statQuizCorrect)).check(matches(isDisplayed()));
+        onView(withId(R.id.statQuizIncorrect)).check(matches(isDisplayed()));
+        onView(withId(R.id.statQuizAccuracy)).check(matches(isDisplayed()));
+    }
 }

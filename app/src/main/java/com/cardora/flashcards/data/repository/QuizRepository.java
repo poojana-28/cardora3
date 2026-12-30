@@ -134,6 +134,41 @@ public class QuizRepository {
         return 0;
     }
 
+    public int getTotalAttemptedAnswers() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(" + QuizScoreEntry.COL_TOTAL_COUNT + "), 0) FROM "
+                        + QuizScoreEntry.TABLE_NAME, null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public int getTotalIncorrectAnswers() {
+        return Math.max(0, getTotalAttemptedAnswers() - getTotalCorrectAnswers());
+    }
+
+    public int getCompletedQuizzesCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COUNT(*) FROM " + QuizScoreEntry.TABLE_NAME, null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public int getOverallQuizAccuracyPercent() {
+        int attempted = getTotalAttemptedAnswers();
+        if (attempted <= 0) {
+            return 0;
+        }
+        return Math.round((getTotalCorrectAnswers() * 100f) / attempted);
+    }
+
     public int deleteScore(long scoreId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         return db.delete(QuizScoreEntry.TABLE_NAME,

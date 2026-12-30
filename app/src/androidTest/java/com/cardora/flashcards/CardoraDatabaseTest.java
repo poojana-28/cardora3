@@ -321,4 +321,26 @@ public class CardoraDatabaseTest {
         assertEquals("Japan", japaneseArticles.get(0).getCountry());
         assertNotNull(articleRepo.getArticleById("art-in-1"));
     }
+
+    @Test
+    public void profileStatisticsAggregatesUpdateFromSqliteRecords() {
+        assertEquals(0, progressRepo.getUniqueStudiedCardsCount());
+        assertEquals(0, quizRepo.getCompletedQuizzesCount());
+        assertEquals(0, quizRepo.getOverallQuizAccuracyPercent());
+
+        // Study 2 distinct cards (one reviewed twice)
+        progressRepo.recordCardReview("in-1", false);
+        progressRepo.recordCardReview("in-1", true);
+        progressRepo.recordCardReview("jp-1", false);
+        assertEquals(2, progressRepo.getUniqueStudiedCardsCount());
+        assertEquals(3, progressRepo.getTotalReviewedCount());
+
+        // Complete 2 quizzes: 4/5 and 4/5 -> 8 correct, 2 incorrect, 80% accuracy
+        quizRepo.recordScore("ALL", 4, 5);
+        quizRepo.recordScore("Easy", 4, 5);
+        assertEquals(2, quizRepo.getCompletedQuizzesCount());
+        assertEquals(8, quizRepo.getTotalCorrectAnswers());
+        assertEquals(2, quizRepo.getTotalIncorrectAnswers());
+        assertEquals(80, quizRepo.getOverallQuizAccuracyPercent());
+    }
 }
