@@ -115,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
     private void switchToTag(@NonNull String targetTag) {
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction transaction = fm.beginTransaction();
+        transaction.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
 
         Fragment currentFragment = fm.findFragmentByTag(activeTag);
         if (currentFragment != null && !targetTag.equals(activeTag)) {
@@ -130,7 +131,41 @@ public class MainActivity extends AppCompatActivity {
         }
 
         activeTag = targetTag;
+        updateToolbarSubtitle(targetTag);
         transaction.commit();
+    }
+
+    private void updateToolbarSubtitle(String tag) {
+        if (getSupportActionBar() == null) {
+            return;
+        }
+        int subtitleRes;
+        switch (tag) {
+            case TAG_FLASHCARDS:
+                subtitleRes = R.string.flashcards_title;
+                break;
+            case TAG_QUIZ:
+                subtitleRes = R.string.quiz_title;
+                break;
+            case TAG_LEARN:
+                subtitleRes = R.string.nav_learn;
+                break;
+            case TAG_PROFILE:
+                subtitleRes = R.string.nav_profile;
+                break;
+            case TAG_BOOKMARKS:
+                subtitleRes = R.string.bookmarks_title;
+                break;
+            case TAG_GLOBAL_SEARCH:
+                subtitleRes = R.string.global_search_title;
+                break;
+            case TAG_HOME:
+            default:
+                subtitleRes = R.string.home_subtitle;
+                break;
+        }
+        getSupportActionBar().setTitle(R.string.app_name);
+        getSupportActionBar().setSubtitle(subtitleRes);
     }
 
     private Fragment createFragmentForTag(String tag) {
