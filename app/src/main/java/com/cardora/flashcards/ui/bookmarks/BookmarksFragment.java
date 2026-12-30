@@ -35,6 +35,7 @@ public class BookmarksFragment extends Fragment {
     private MainViewModel mainViewModel;
     private FlashcardRepository flashcardRepository;
     private int currentFilter = FILTER_BOOKMARKED;
+    private boolean suppressFilterCallback = false;
 
     @Nullable
     @Override
@@ -63,7 +64,7 @@ public class BookmarksFragment extends Fragment {
         binding.rvBookmarkedCards.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         binding.chipGroupStatusFilter.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) {
+            if (suppressFilterCallback || checkedIds.isEmpty()) {
                 return;
             }
             int id = checkedIds.get(0);
@@ -76,6 +77,16 @@ public class BookmarksFragment extends Fragment {
             }
             refreshList();
         });
+
+        suppressFilterCallback = true;
+        if (currentFilter == FILTER_MASTERED) {
+            binding.chipGroupStatusFilter.check(R.id.chipStatusMastered);
+        } else if (currentFilter == FILTER_IN_PROGRESS) {
+            binding.chipGroupStatusFilter.check(R.id.chipStatusInProgress);
+        } else {
+            binding.chipGroupStatusFilter.check(R.id.chipStatusBookmarked);
+        }
+        suppressFilterCallback = false;
 
         refreshList();
     }

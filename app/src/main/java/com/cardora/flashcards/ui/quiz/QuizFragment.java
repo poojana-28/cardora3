@@ -55,6 +55,7 @@ public class QuizFragment extends Fragment {
     private int sessionCorrect = 0;
     private int sessionAttempted = 0;
     private boolean sessionFinished = false;
+    private boolean suppressDifficultyCallback = false;
 
     @Nullable
     @Override
@@ -89,7 +90,7 @@ public class QuizFragment extends Fragment {
         binding.rvQuizHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         binding.chipGroupDifficulty.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) {
+            if (suppressDifficultyCallback || checkedIds.isEmpty()) {
                 return;
             }
             int id = checkedIds.get(0);
@@ -107,6 +108,18 @@ public class QuizFragment extends Fragment {
             loadQuestions();
             renderQuestion();
         });
+
+        suppressDifficultyCallback = true;
+        if ("Easy".equals(selectedDifficulty)) {
+            binding.chipGroupDifficulty.check(R.id.chipDiffEasy);
+        } else if ("Medium".equals(selectedDifficulty)) {
+            binding.chipGroupDifficulty.check(R.id.chipDiffMedium);
+        } else if ("Hard".equals(selectedDifficulty)) {
+            binding.chipGroupDifficulty.check(R.id.chipDiffHard);
+        } else {
+            binding.chipGroupDifficulty.check(R.id.chipDiffAll);
+        }
+        suppressDifficultyCallback = false;
 
         binding.btnNextQuestion.setOnClickListener(v -> {
             int sessionTotal = getSessionTotal();

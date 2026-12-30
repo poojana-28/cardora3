@@ -237,6 +237,15 @@ public class LearnFragment extends Fragment {
     }
 
     @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && binding != null) {
+            refreshChallenges();
+            refreshArticlesAndDecks();
+        }
+    }
+
+    @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(KEY_LEARN_CATEGORY, selectedCategoryId);

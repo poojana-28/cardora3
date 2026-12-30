@@ -66,6 +66,14 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
+        binding.bottomNavigation.setOnItemReselectedListener(item -> {
+            int itemId = item.getItemId();
+            if (TAG_BOOKMARKS.equals(activeTag) || TAG_GLOBAL_SEARCH.equals(activeTag)) {
+                mainViewModel.navigateToTab(itemId);
+                switchToTag(tagForMenuId(itemId));
+            }
+        });
+
         mainViewModel.getSelectedTabId().observe(this, tabId -> {
             if (tabId != null) {
                 if (binding.bottomNavigation.getSelectedItemId() != tabId) {

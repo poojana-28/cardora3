@@ -246,4 +246,15 @@ public class MainActivityUiTest {
         onView(withId(R.id.cardFlashcard)).check(matches(isDisplayed()));
         onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
     }
+
+    @Test
+    public void reselectingCurrentTabFromBookmarksReturnsToProfile() {
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.btnManageBookmarks)).perform(scrollTo(), click());
+        onView(withId(R.id.chipGroupStatusFilter)).check(matches(isDisplayed()));
+
+        // Reselecting already-selected Profile tab must return from Bookmarks to Profile
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.tvProfileName)).check(matches(isDisplayed()));
+    }
 }
