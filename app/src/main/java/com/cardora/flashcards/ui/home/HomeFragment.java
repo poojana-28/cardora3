@@ -62,8 +62,10 @@ public class HomeFragment extends Fragment {
     private void bindDailyCulturalFact() {
         List<CulturalCard> allCards = flashcardRepository.getAllFlashcards();
         if (allCards.isEmpty()) {
+            binding.cardDailyFact.setVisibility(View.GONE);
             return;
         }
+        binding.cardDailyFact.setVisibility(View.VISIBLE);
         int dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR);
         CulturalCard dailyCard = allCards.get(dayOfYear % allCards.size());
 

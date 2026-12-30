@@ -4,6 +4,8 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
 
 import com.cardora.flashcards.data.db.CardoraContract.BookmarkEntry;
 import com.cardora.flashcards.data.db.CardoraContract.CategoryEntry;
@@ -22,6 +24,7 @@ import java.util.List;
  */
 public class FlashcardRepository {
 
+    private static final String TAG = "FlashcardRepository";
     private final CardoraDbHelper dbHelper;
 
     public FlashcardRepository(Context context) {
@@ -59,14 +62,21 @@ public class FlashcardRepository {
     }
 
     public Category getCategoryById(String categoryId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.query(
-                CategoryEntry.TABLE_NAME, null,
-                CategoryEntry.COL_ID + " = ?", new String[]{categoryId},
-                null, null, null)) {
-            if (cursor.moveToFirst()) {
-                return readCategory(cursor);
+        if (categoryId == null || categoryId.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.query(
+                    CategoryEntry.TABLE_NAME, null,
+                    CategoryEntry.COL_ID + " = ?", new String[]{categoryId},
+                    null, null, null)) {
+                if (cursor.moveToFirst()) {
+                    return readCategory(cursor);
+                }
             }
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error reading category " + categoryId, e);
         }
         return null;
     }
@@ -170,14 +180,21 @@ public class FlashcardRepository {
     }
 
     public CulturalCard getFlashcardById(String cardId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.query(
-                FlashcardEntry.TABLE_NAME, null,
-                FlashcardEntry.COL_ID + " = ?", new String[]{cardId},
-                null, null, null)) {
-            if (cursor.moveToFirst()) {
-                return readFlashcard(cursor);
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.query(
+                    FlashcardEntry.TABLE_NAME, null,
+                    FlashcardEntry.COL_ID + " = ?", new String[]{cardId},
+                    null, null, null)) {
+                if (cursor.moveToFirst()) {
+                    return readFlashcard(cursor);
+                }
             }
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error reading flashcard " + cardId, e);
         }
         return null;
     }
@@ -198,27 +215,51 @@ public class FlashcardRepository {
     // ---- Bookmarks CRUD ----
 
     public long addBookmark(String cardId) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues cv = new ContentValues();
-        cv.put(BookmarkEntry.COL_CARD_ID, cardId);
-        cv.put(BookmarkEntry.COL_CREATED_AT, System.currentTimeMillis());
-        return db.insertWithOnConflict(
-                BookmarkEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return -1L;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+            ContentValues cv = new ContentValues();
+            cv.put(BookmarkEntry.COL_CARD_ID, cardId);
+            cv.put(BookmarkEntry.COL_CREATED_AT, System.currentTimeMillis());
+            return db.insertWithOnConflict(
+                    BookmarkEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error adding bookmark for " + cardId, e);
+            return -1L;
+        }
     }
 
     public int removeBookmark(String cardId) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        return db.delete(BookmarkEntry.TABLE_NAME,
-                BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId});
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return 0;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+            return db.delete(BookmarkEntry.TABLE_NAME,
+                    BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId});
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error removing bookmark for " + cardId, e);
+            return 0;
+        }
     }
 
     public boolean isBookmarked(String cardId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.query(
-                BookmarkEntry.TABLE_NAME, new String[]{BookmarkEntry._ID},
-                BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId},
-                null, null, null)) {
-            return cursor.moveToFirst();
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.query(
+                    BookmarkEntry.TABLE_NAME, new String[]{BookmarkEntry._ID},
+                    BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId},
+                    null, null, null)) {
+                return cursor.moveToFirst();
+            }
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error checking bookmark for " + cardId, e);
+            return false;
         }
     }
 

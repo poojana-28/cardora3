@@ -187,7 +187,21 @@ public class QuizFragment extends Fragment {
     }
 
     private void renderQuestion() {
-        if (binding == null || questions.isEmpty()) {
+        if (binding == null) {
+            return;
+        }
+        if (questions.isEmpty()) {
+            binding.cardQuizQuestion.setVisibility(View.GONE);
+            binding.btnOption1.setVisibility(View.GONE);
+            binding.btnOption2.setVisibility(View.GONE);
+            binding.btnOption3.setVisibility(View.GONE);
+            binding.btnOption4.setVisibility(View.GONE);
+            binding.layoutQuizFeedbackBox.setVisibility(View.GONE);
+            binding.btnNextQuestion.setVisibility(View.GONE);
+            binding.layoutQuizResults.setVisibility(View.GONE);
+            binding.tvQuizCounter.setText(R.string.flashcard_counter_empty);
+            binding.progressQuiz.setMax(1);
+            binding.progressQuiz.setProgressCompat(0, true);
             return;
         }
         int sessionTotal = getSessionTotal();

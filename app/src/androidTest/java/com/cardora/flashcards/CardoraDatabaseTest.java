@@ -427,4 +427,51 @@ public class CardoraDatabaseTest {
         }
         assertTrue(hasFact);
     }
+
+    @Test
+    public void offlineFunctionalityHandlesErrorsMissingDataAndAppRestarts() {
+        ArticleRepository articleRepo = new ArticleRepository(dbHelper);
+        ChallengeRepository challengeRepo = new ChallengeRepository(dbHelper);
+
+        // 1. Null / empty / missing IDs must return safe defaults without crashing
+        assertNull(flashcardRepo.getCategoryById(null));
+        assertNull(flashcardRepo.getCategoryById(""));
+        assertNull(flashcardRepo.getCategoryById("nonexistent-id"));
+        assertNull(flashcardRepo.getFlashcardById(null));
+        assertNull(flashcardRepo.getFlashcardById("missing-card"));
+        assertFalse(flashcardRepo.isBookmarked(null));
+        assertEquals(0, flashcardRepo.removeBookmark(null));
+        assertNull(articleRepo.getArticleById(null));
+        assertNull(progressRepo.recordCardReview(null, false));
+        assertNull(progressRepo.getProgressForCard("missing-card"));
+        assertFalse(challengeRepo.submitChallengeAnswer("missing-challenge", 0).isCorrect());
+
+        // 2. Record offline activity across all features
+        flashcardRepo.toggleBookmark("in-1");
+        progressRepo.recordCardReview("in-1", true);
+        quizRepo.recordScore("ALL", 5, 5);
+        List<DailyChallenge> challenges = challengeRepo.getOrCreateTodaysChallenges();
+        QuizQuestion q = challengeRepo.getQuestionForChallenge(challenges.get(0));
+        challengeRepo.submitChallengeAnswer(challenges.get(0).getId(), q.getCorrectOptionIndex());
+        progressRepo.evaluateAndUnlockAchievements(flashcardRepo, quizRepo, challengeRepo);
+
+        // 3. Simulate app restart and verify all offline state is intact
+        dbHelper.close();
+        CardoraDbHelper restarted = new CardoraDbHelper(context);
+        FlashcardRepository restartedFlashcards = new FlashcardRepository(restarted);
+        QuizRepository restartedQuiz = new QuizRepository(restarted);
+        ProgressRepository restartedProgress = new ProgressRepository(restarted);
+        ChallengeRepository restartedChallenges = new ChallengeRepository(restarted);
+        ArticleRepository restartedArticles = new ArticleRepository(restarted);
+
+        assertEquals(42, restartedFlashcards.getAllFlashcards().size());
+        assertEquals(42, restartedQuiz.getAllQuestions().size());
+        assertEquals(12, restartedArticles.getAllArticles().size());
+        assertTrue(restartedFlashcards.isBookmarked("in-1"));
+        assertEquals(1, restartedProgress.getUniqueStudiedCardsCount());
+        assertEquals(1, restartedQuiz.getCompletedQuizzesCount());
+        assertEquals(50, restartedChallenges.getTotalRewardPoints());
+        assertTrue(restartedProgress.getUnlockedAchievementsCount() >= 4);
+        restarted.close();
+    }
 }

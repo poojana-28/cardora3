@@ -667,7 +667,7 @@ public final class CulturalSeedData {
         cv.put(CategoryEntry.COL_TITLE, title);
         cv.put(CategoryEntry.COL_REGION, region);
         cv.put(CategoryEntry.COL_DESCRIPTION, description);
-        db.insert(CategoryEntry.TABLE_NAME, null, cv);
+        db.insertWithOnConflict(CategoryEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
     private static void insertFlashcard(
@@ -684,7 +684,7 @@ public final class CulturalSeedData {
         cv.put(FlashcardEntry.COL_MEANING, meaning);
         cv.put(FlashcardEntry.COL_CULTURAL_NOTE, culturalNote);
         cv.put(FlashcardEntry.COL_IMAGE_RES_NAME, imageResName);
-        db.insert(FlashcardEntry.TABLE_NAME, null, cv);
+        db.insertWithOnConflict(FlashcardEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
     private static void insertQuizQuestion(
@@ -702,7 +702,7 @@ public final class CulturalSeedData {
         cv.put(QuizQuestionEntry.COL_CORRECT_INDEX, correctIndex);
         cv.put(QuizQuestionEntry.COL_EXPLANATION, explanation);
         cv.put(QuizQuestionEntry.COL_DIFFICULTY, difficulty);
-        db.insert(QuizQuestionEntry.TABLE_NAME, null, cv);
+        db.insertWithOnConflict(QuizQuestionEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
     private static void insertAchievement(
@@ -718,7 +718,7 @@ public final class CulturalSeedData {
         cv.put(AchievementEntry.COL_CURRENT_COUNT, 0);
         cv.put(AchievementEntry.COL_UNLOCKED, 0);
         cv.put(AchievementEntry.COL_UNLOCKED_AT, 0L);
-        db.insert(AchievementEntry.TABLE_NAME, null, cv);
+        db.insertWithOnConflict(AchievementEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
     private static void insertArticle(
@@ -736,6 +736,6 @@ public final class CulturalSeedData {
         cv.put(ArticleEntry.COL_INTERESTING_FACT, interestingFact);
         cv.put(ArticleEntry.COL_READ_TIME, readTimeMinutes);
         cv.put(ArticleEntry.COL_IMAGE_RES_NAME, imageResName);
-        db.insert(ArticleEntry.TABLE_NAME, null, cv);
+        db.insertWithOnConflict(ArticleEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 }

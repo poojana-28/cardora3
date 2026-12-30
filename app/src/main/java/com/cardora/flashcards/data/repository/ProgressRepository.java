@@ -4,6 +4,8 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
 
 import com.cardora.flashcards.data.db.CardoraContract.AchievementEntry;
 import com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry;
@@ -19,6 +21,7 @@ import java.util.List;
  */
 public class ProgressRepository {
 
+    private static final String TAG = "ProgressRepository";
     private final CardoraDbHelper dbHelper;
 
     public ProgressRepository(Context context) {
@@ -32,31 +35,46 @@ public class ProgressRepository {
     // ---- Study Progress CRUD ----
 
     public StudyProgress recordCardReview(String cardId, boolean mastered) {
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return null;
+        }
         StudyProgress existing = getProgressForCard(cardId);
         int nextCount = (existing != null ? existing.getTimesReviewed() : 0) + 1;
         boolean nextMastered = mastered || (existing != null && existing.isMastered());
         long now = System.currentTimeMillis();
 
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues cv = new ContentValues();
-        cv.put(StudyProgressEntry.COL_CARD_ID, cardId);
-        cv.put(StudyProgressEntry.COL_TIMES_REVIEWED, nextCount);
-        cv.put(StudyProgressEntry.COL_MASTERED, nextMastered ? 1 : 0);
-        cv.put(StudyProgressEntry.COL_LAST_REVIEWED_AT, now);
-        db.insertWithOnConflict(
-                StudyProgressEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
-        return new StudyProgress(cardId, nextCount, nextMastered, now);
+        try {
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+            ContentValues cv = new ContentValues();
+            cv.put(StudyProgressEntry.COL_CARD_ID, cardId);
+            cv.put(StudyProgressEntry.COL_TIMES_REVIEWED, nextCount);
+            cv.put(StudyProgressEntry.COL_MASTERED, nextMastered ? 1 : 0);
+            cv.put(StudyProgressEntry.COL_LAST_REVIEWED_AT, now);
+            db.insertWithOnConflict(
+                    StudyProgressEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+            return new StudyProgress(cardId, nextCount, nextMastered, now);
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error recording card review for " + cardId, e);
+            return null;
+        }
     }
 
     public StudyProgress getProgressForCard(String cardId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.query(
-                StudyProgressEntry.TABLE_NAME, null,
-                StudyProgressEntry.COL_CARD_ID + " = ?", new String[]{cardId},
-                null, null, null)) {
-            if (cursor.moveToFirst()) {
-                return readProgress(cursor);
+        if (cardId == null || cardId.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.query(
+                    StudyProgressEntry.TABLE_NAME, null,
+                    StudyProgressEntry.COL_CARD_ID + " = ?", new String[]{cardId},
+                    null, null, null)) {
+                if (cursor.moveToFirst()) {
+                    return readProgress(cursor);
+                }
             }
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error reading progress for " + cardId, e);
         }
         return null;
     }

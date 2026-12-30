@@ -3,6 +3,8 @@ package com.cardora.flashcards.data.repository;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
 
 import com.cardora.flashcards.data.db.CardoraContract.ArticleEntry;
 import com.cardora.flashcards.data.db.CardoraDbHelper;
@@ -17,6 +19,7 @@ import java.util.List;
  */
 public class ArticleRepository {
 
+    private static final String TAG = "ArticleRepository";
     private final CardoraDbHelper dbHelper;
 
     public ArticleRepository(Context context) {
@@ -58,14 +61,21 @@ public class ArticleRepository {
     }
 
     public CulturalArticle getArticleById(String articleId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.query(
-                ArticleEntry.TABLE_NAME, null,
-                ArticleEntry.COL_ID + " = ?", new String[]{articleId},
-                null, null, null)) {
-            if (cursor.moveToFirst()) {
-                return readArticle(cursor);
+        if (articleId == null || articleId.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.query(
+                    ArticleEntry.TABLE_NAME, null,
+                    ArticleEntry.COL_ID + " = ?", new String[]{articleId},
+                    null, null, null)) {
+                if (cursor.moveToFirst()) {
+                    return readArticle(cursor);
+                }
             }
+        } catch (SQLiteException | IllegalStateException e) {
+            Log.e(TAG, "Error reading article " + articleId, e);
         }
         return null;
     }

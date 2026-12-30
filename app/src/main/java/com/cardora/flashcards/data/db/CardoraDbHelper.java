@@ -1,8 +1,11 @@
 package com.cardora.flashcards.data.db;
 
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
 import com.cardora.flashcards.data.db.CardoraContract.AchievementEntry;
 import com.cardora.flashcards.data.db.CardoraContract.ArticleEntry;
@@ -19,6 +22,7 @@ import com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry;
  */
 public class CardoraDbHelper extends SQLiteOpenHelper {
 
+    private static final String TAG = "CardoraDbHelper";
     private static volatile CardoraDbHelper instance;
 
     public static CardoraDbHelper getInstance(Context context) {
@@ -40,6 +44,34 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
         db.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        if (!db.isReadOnly()) {
+            ensureOfflineDataPresent(db);
+        }
+    }
+
+    private void ensureOfflineDataPresent(SQLiteDatabase db) {
+        try {
+            if (isTableEmpty(db, CategoryEntry.TABLE_NAME)
+                    || isTableEmpty(db, FlashcardEntry.TABLE_NAME)
+                    || isTableEmpty(db, QuizQuestionEntry.TABLE_NAME)
+                    || isTableEmpty(db, ArticleEntry.TABLE_NAME)
+                    || isTableEmpty(db, AchievementEntry.TABLE_NAME)) {
+                CulturalSeedData.seedAll(db);
+            }
+        } catch (SQLiteException e) {
+            Log.e(TAG, "Failed to verify offline seed data", e);
+        }
+    }
+
+    private boolean isTableEmpty(SQLiteDatabase db, String tableName) {
+        try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + tableName, null)) {
+            return !cursor.moveToFirst() || cursor.getInt(0) == 0;
+        }
     }
 
     @Override
