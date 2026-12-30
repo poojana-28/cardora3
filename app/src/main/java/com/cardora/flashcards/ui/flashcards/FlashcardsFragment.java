@@ -20,6 +20,7 @@ import com.cardora.flashcards.databinding.FragmentFlashcardsBinding;
 import com.cardora.flashcards.model.Category;
 import com.cardora.flashcards.model.CulturalCard;
 import com.cardora.flashcards.ui.main.MainViewModel;
+import com.cardora.flashcards.util.CulturalAssetUtils;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
@@ -314,15 +315,12 @@ public class FlashcardsFragment extends Fragment {
         binding.progressFlashcards.setProgressCompat(currentIndex + 1, true);
 
         binding.chipFlashcardRegion.setText(card.getRegion() + " • " + card.getCategory());
+        binding.chipFlashcardRegion.setChipIconResource(
+                CulturalAssetUtils.resolveTopicIcon(card.getCategory()));
         updateBookmarkIcon(card.getId());
 
-        if (!card.getImageResName().isEmpty()) {
-            int resId = requireContext().getResources().getIdentifier(
-                    card.getImageResName(), "drawable", requireContext().getPackageName());
-            if (resId != 0) {
-                binding.ivFlashcardImage.setImageResource(resId);
-            }
-        }
+        binding.ivFlashcardImage.setImageResource(
+                CulturalAssetUtils.resolveCulturalDrawable(requireContext(), card.getImageResName()));
 
         if (isFlipped) {
             binding.tvCardSideBadge.setText(R.string.label_answer_side);

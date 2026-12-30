@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cardora.flashcards.R;
 import com.cardora.flashcards.databinding.ItemCultureDeckBinding;
 import com.cardora.flashcards.model.CultureDeck;
+import com.cardora.flashcards.util.CulturalAssetUtils;
 
 import java.util.List;
 
@@ -57,6 +58,12 @@ public class CultureDeckAdapter extends RecyclerView.Adapter<CultureDeckAdapter.
         }
 
         void bind(CultureDeck deck, OnDeckClickListener listener) {
+            if (!deck.getCards().isEmpty()) {
+                binding.ivDeckIcon.setImageResource(
+                        CulturalAssetUtils.resolveCulturalDrawable(
+                                binding.getRoot().getContext(),
+                                deck.getCards().get(0).getImageResName()));
+            }
             binding.chipDeckRegion.setText(deck.getRegion());
             binding.tvDeckTitle.setText(deck.getTitle());
             binding.tvDeckDescription.setText(deck.getDescription());

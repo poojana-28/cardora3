@@ -21,6 +21,14 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <ImageView
+                android:id="@+id/ivDeckIcon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:contentDescription="@string/learn_title"
+                tools:src="@drawable/img_culture_indian" />
+
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipDeckRegion"
                 style="@style/Widget.Cardora.Chip.Category"

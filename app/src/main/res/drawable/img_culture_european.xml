@@ -4,14 +4,21 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
+    <!-- Indigo sky backdrop -->
     <path
         android:fillColor="#E0E7FF"
         android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
-    <!-- Classical Arch / Column inspired European heritage emblem -->
-    <path
-        android:fillColor="#3F51B5"
-        android:pathData="M24,68 L72,68 L72,74 L24,74 Z M28,38 L36,38 L36,68 L28,68 Z M44,38 L52,38 L52,68 L44,68 Z M60,38 L68,38 L68,68 L60,68 Z" />
+    <!-- Classical pediment & columns -->
     <path
         android:fillColor="#5B3CC4"
-        android:pathData="M22,36 L48,20 L74,36 Z" />
+        android:pathData="M20,36 L48,18 L76,36 Z" />
+    <path
+        android:fillColor="#3F51B5"
+        android:pathData="M22,36 L74,36 L74,40 L22,40 Z" />
+    <path
+        android:fillColor="#8E6CEF"
+        android:pathData="M27,40 L35,40 L35,68 L27,68 Z M44,40 L52,40 L52,68 L44,68 Z M61,40 L69,40 L69,68 L61,68 Z" />
+    <path
+        android:fillColor="#5B3CC4"
+        android:pathData="M20,68 L76,68 L76,75 L20,75 Z" />
 </vector>

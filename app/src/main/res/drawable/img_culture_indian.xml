@@ -4,17 +4,32 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
+    <!-- Soft warm halo -->
     <path
-        android:fillColor="#FFF0E0"
+        android:fillColor="#FFF3E0"
         android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
-    <!-- Diya / Lotus inspired Indian heritage emblem -->
     <path
-        android:fillColor="#D97706"
-        android:pathData="M48,18 C54,28 54,36 48,42 C42,36 42,28 48,18 Z" />
-    <path
-        android:fillColor="#5B3CC4"
-        android:pathData="M24,52 Q48,74 72,52 Q60,46 48,48 Q36,46 24,52 Z" />
+        android:fillColor="#E8DEFF"
+        android:pathData="M48,12 A36,36 0 1,1 47.9,12 Z" />
+    <!-- Lotus petals -->
     <path
         android:fillColor="#8E6CEF"
-        android:pathData="M30,56 Q48,68 66,56 Q48,62 30,56 Z" />
+        android:pathData="M48,44 C36,34 26,38 28,50 C34,54 42,54 48,44 Z" />
+    <path
+        android:fillColor="#8E6CEF"
+        android:pathData="M48,44 C60,34 70,38 68,50 C62,54 54,54 48,44 Z" />
+    <!-- Diya flame -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M48,18 C55,28 55,37 48,43 C41,37 41,28 48,18 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M48,25 C51,31 51,36 48,40 C45,36 45,31 48,25 Z" />
+    <!-- Diya bowl -->
+    <path
+        android:fillColor="#5B3CC4"
+        android:pathData="M24,54 Q48,76 72,54 Q60,48 48,50 Q36,48 24,54 Z" />
+    <path
+        android:fillColor="#3F51B5"
+        android:pathData="M34,66 L62,66 L58,72 L38,72 Z" />
 </vector>

@@ -4,17 +4,28 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
+    <!-- Soft lavender sky -->
     <path
         android:fillColor="#F3E8FF"
         android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
-    <!-- Torii gate inspired Japanese heritage emblem -->
+    <!-- Rising sun & Mt Fuji silhouette -->
     <path
-        android:fillColor="#C026D3"
-        android:pathData="M22,30 L74,30 L72,36 L24,36 Z" />
+        android:fillColor="#FBBF24"
+        android:pathData="M48,22 A14,14 0 1,1 47.9,22 Z" />
+    <path
+        android:fillColor="#DEE1FF"
+        android:pathData="M18,70 L42,40 L54,40 L78,70 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,40 L54,40 L59,47 L52,45 L48,48 L44,45 L37,47 Z" />
+    <!-- Torii gate -->
     <path
         android:fillColor="#5B3CC4"
+        android:pathData="M22,30 Q48,34 74,30 L72,36 Q48,38 24,36 Z" />
+    <path
+        android:fillColor="#3F51B5"
         android:pathData="M26,42 L70,42 L70,47 L26,47 Z" />
     <path
         android:fillColor="#5B3CC4"
-        android:pathData="M32,36 L38,36 L38,72 L32,72 Z M58,36 L64,36 L64,72 L58,72 Z" />
+        android:pathData="M33,36 L39,36 L39,74 L33,74 Z M57,36 L63,36 L63,74 L57,74 Z" />
 </vector>

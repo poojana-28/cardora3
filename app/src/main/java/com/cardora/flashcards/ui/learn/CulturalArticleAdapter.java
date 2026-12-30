@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cardora.flashcards.R;
 import com.cardora.flashcards.databinding.ItemCulturalArticleBinding;
 import com.cardora.flashcards.model.CulturalArticle;
+import com.cardora.flashcards.util.CulturalAssetUtils;
 
 import java.util.List;
 
@@ -64,19 +65,16 @@ public class CulturalArticleAdapter
             Context ctx = binding.getRoot().getContext();
             binding.chipArticleCountryTopic.setText(
                     article.getCountry() + " • " + article.getTopic());
+            binding.chipArticleCountryTopic.setChipIconResource(
+                    CulturalAssetUtils.resolveTopicIcon(article.getTopic()));
             binding.tvArticleReadTime.setText(
                     ctx.getString(R.string.article_read_time_format, article.getReadTimeMinutes()));
             binding.tvArticleTitle.setText(article.getTitle());
             binding.tvArticleSummary.setText(article.getSummary());
             binding.tvArticleFactPreview.setText(article.getInterestingFact());
 
-            if (!article.getImageResName().isEmpty()) {
-                int resId = ctx.getResources().getIdentifier(
-                        article.getImageResName(), "drawable", ctx.getPackageName());
-                if (resId != 0) {
-                    binding.ivArticleImage.setImageResource(resId);
-                }
-            }
+            binding.ivArticleImage.setImageResource(
+                    CulturalAssetUtils.resolveCulturalDrawable(ctx, article.getImageResName()));
 
             binding.getRoot().setOnClickListener(v -> listener.onArticleClick(article));
         }

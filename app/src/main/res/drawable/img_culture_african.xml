@@ -4,17 +4,21 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
+    <!-- Warm savanna backdrop -->
     <path
         android:fillColor="#FEF3C7"
         android:pathData="M48,4 A44,44 0 1,1 47.9,4 Z" />
-    <!-- Geometric Kente / Sun inspired African cultural emblem -->
+    <!-- Kente geometric diamond layers -->
     <path
-        android:fillColor="#B45309"
-        android:pathData="M48,18 L74,48 L48,78 L22,48 Z" />
+        android:fillColor="#D97706"
+        android:pathData="M48,14 L80,48 L48,82 L16,48 Z" />
     <path
         android:fillColor="#5B3CC4"
-        android:pathData="M48,28 L64,48 L48,68 L32,48 Z" />
+        android:pathData="M48,24 L70,48 L48,72 L26,48 Z" />
     <path
         android:fillColor="#F59E0B"
-        android:pathData="M48,38 L56,48 L48,58 L40,48 Z" />
+        android:pathData="M48,34 L60,48 L48,62 L36,48 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,42 L54,48 L48,54 L42,48 Z" />
 </vector>

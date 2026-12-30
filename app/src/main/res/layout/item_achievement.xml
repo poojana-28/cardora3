@@ -19,6 +19,14 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:contentDescription="@string/achievements_section_title"
+                android:src="@drawable/ic_badge_trophy"
+                android:tint="@color/md_theme_light_primary" />
+
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBadgeCategory"
                 style="@style/Widget.Cardora.Chip.Category"

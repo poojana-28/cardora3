@@ -28,6 +28,7 @@ import com.cardora.flashcards.model.GlobalSearchResult;
 import com.cardora.flashcards.model.QuizQuestion;
 import com.cardora.flashcards.model.QuizScore;
 import com.cardora.flashcards.model.StudyProgress;
+import com.cardora.flashcards.util.CulturalAssetUtils;
 
 import org.junit.After;
 import org.junit.Before;
@@ -473,5 +474,23 @@ public class CardoraDatabaseTest {
         assertEquals(50, restartedChallenges.getTotalRewardPoints());
         assertTrue(restartedProgress.getUnlockedAchievementsCount() >= 4);
         restarted.close();
+    }
+
+    @Test
+    public void allCulturalIllustrationsAndTopicIconsResolveOffline() {
+        for (CulturalCard card : flashcardRepo.getAllFlashcards()) {
+            int resId = context.getResources().getIdentifier(
+                    card.getImageResName(), "drawable", context.getPackageName());
+            assertTrue("Missing drawable for card " + card.getId(), resId != 0);
+            assertTrue(CulturalAssetUtils.resolveTopicIcon(card.getCategory()) != 0);
+        }
+
+        ArticleRepository articleRepo = new ArticleRepository(dbHelper);
+        for (CulturalArticle article : articleRepo.getAllArticles()) {
+            int resId = context.getResources().getIdentifier(
+                    article.getImageResName(), "drawable", context.getPackageName());
+            assertTrue("Missing drawable for article " + article.getId(), resId != 0);
+            assertTrue(CulturalAssetUtils.resolveTopicIcon(article.getTopic()) != 0);
+        }
     }
 }
