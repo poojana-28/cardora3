@@ -19,7 +19,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 /**
- * Instrumentation UI tests for Home dashboard sections, bottom navigation,
+ * Instrumentation UI tests for Home dashboard, Flashcards interactions, bottom navigation,
  * and state preservation across Cardora screens.
  */
 @RunWith(AndroidJUnit4.class)
@@ -41,6 +41,31 @@ public class MainActivityUiTest {
 
         onView(withId(R.id.nav_home)).perform(click());
         onView(withId(R.id.cardDailyFact)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void flashcardsScreenSupportsCategoryFilterFlipNavigationAndBookmark() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.chipGroupCategories)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 42"))));
+
+        // Filter by Japanese category (7 cards)
+        onView(withText("Japanese")).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 7"))));
+
+        // Flip card to reveal answer & explanation
+        onView(withId(R.id.btnFlipCard)).perform(click());
+        onView(withId(R.id.tvCardSideBadge)).check(matches(withText(R.string.label_answer_side)));
+        onView(withId(R.id.layoutExplanationBox)).check(matches(isDisplayed()));
+
+        // Next & Previous navigation
+        onView(withId(R.id.btnNextCard)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of 7"))));
+        onView(withId(R.id.btnPrevCard)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 7"))));
+
+        // Bookmark toggle
+        onView(withId(R.id.btnBookmarkCard)).perform(click());
     }
 
     @Test

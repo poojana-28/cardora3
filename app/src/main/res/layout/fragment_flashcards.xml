@@ -4,7 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/spacing_lg">
+    android:paddingHorizontal="@dimen/spacing_lg"
+    android:paddingTop="@dimen/spacing_md"
+    android:paddingBottom="@dimen/spacing_lg">
 
     <include
         android:id="@+id/flashcardsHeader"
@@ -15,17 +17,59 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tvCardCounter"
-        android:layout_width="wrap_content"
+    <!-- Category Selection Chips -->
+    <HorizontalScrollView
+        android:id="@+id/scrollCategories"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_md"
-        android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="?attr/colorPrimary"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/flashcardsHeader"
-        tools:text="Card 1 of 3" />
+        app:layout_constraintTop_toBottomOf="@id/flashcardsHeader">
 
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupCategories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true" />
+
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:id="@+id/layoutProgressRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollCategories">
+
+        <TextView
+            android:id="@+id/tvCardCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:textColor="?attr/colorPrimary"
+            tools:text="Card 1 of 42" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressFlashcards"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_weight="1"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="@color/md_theme_light_primaryContainer"
+            app:trackCornerRadius="@dimen/radius_pill" />
+
+    </LinearLayout>
+
+    <!-- Interactive Cultural Flashcard -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardFlashcard"
         style="@style/Widget.Cardora.Card.Elevated"
@@ -37,60 +81,132 @@
         app:layout_constraintBottom_toTopOf="@id/layoutCardActions"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvCardCounter">
+        app:layout_constraintTop_toBottomOf="@id/layoutProgressRow">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/spacing_xl">
+            android:fillViewport="true">
 
-            <ImageView
-                android:id="@+id/ivFlashcardImage"
-                android:layout_width="84dp"
-                android:layout_height="84dp"
-                android:layout_marginBottom="@dimen/spacing_md"
-                android:contentDescription="@string/flashcards_title"
-                tools:src="@drawable/img_culture_indian" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipFlashcardRegion"
-                style="@style/Widget.Cardora.Chip.Category"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                tools:text="Japan • Etiquette" />
-
-            <TextView
-                android:id="@+id/tvFlashcardMain"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_lg"
-                android:gravity="center"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="?attr/colorOnSurface"
-                tools:text="Omotenashi (おもてなし)" />
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
 
-            <TextView
-                android:id="@+id/tvFlashcardSub"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_md"
-                android:gravity="center"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="oh-moh-teh-nah-shee" />
+                <!-- Top Row: Side Badge + Region Chip + Bookmark -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvFlipHint"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_xl"
-                android:text="@string/tap_to_reveal"
-                android:textAppearance="?attr/textAppearanceLabelMedium"
-                android:textColor="?attr/colorPrimary" />
+                    <TextView
+                        android:id="@+id/tvCardSideBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_badge"
+                        android:paddingHorizontal="@dimen/spacing_md"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="@string/label_question_side"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="@color/md_theme_light_onTertiaryContainer" />
 
-        </LinearLayout>
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/btnBookmarkCard"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/action_bookmark"
+                        android:src="@drawable/ic_bookmark_outline"
+                        app:tint="?attr/colorPrimary" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_md">
+
+                    <ImageView
+                        android:id="@+id/ivFlashcardImage"
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:layout_marginBottom="@dimen/spacing_md"
+                        android:contentDescription="@string/flashcards_title"
+                        tools:src="@drawable/img_culture_indian" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFlashcardRegion"
+                        style="@style/Widget.Cardora.Chip.Category"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="Indian • Festivals" />
+
+                    <TextView
+                        android:id="@+id/tvFlashcardMain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="Diwali (दीपावली)" />
+
+                    <TextView
+                        android:id="@+id/tvFlashcardSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="dee-pah-vah-lee" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutExplanationBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:background="@drawable/bg_cardora_hero_gradient"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_md"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <TextView
+                            android:id="@+id/tvFlashcardExplanation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="@color/md_theme_light_onPrimaryContainer"
+                            tools:text="Homes are lit with clay oil lamps (diyas)." />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvFlipHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_lg"
+                        android:text="@string/tap_to_reveal"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorPrimary" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
 
     </com.google.android.material.card.MaterialCardView>
 
