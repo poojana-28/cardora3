@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -199,6 +200,7 @@ public class FlashcardsFragment extends Fragment {
         binding.cardFlashcard.animate()
                 .rotationY(90f)
                 .setDuration(FLIP_HALF_DURATION_MS)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
                 .withEndAction(() -> {
                     if (binding == null) {
                         return;
@@ -208,6 +210,7 @@ public class FlashcardsFragment extends Fragment {
                     binding.cardFlashcard.animate()
                             .rotationY(0f)
                             .setDuration(FLIP_HALF_DURATION_MS)
+                            .setInterpolator(new AccelerateDecelerateInterpolator())
                             .start();
                 })
                 .start();

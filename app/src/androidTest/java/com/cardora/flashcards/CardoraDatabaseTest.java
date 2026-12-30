@@ -163,4 +163,32 @@ public class CardoraDatabaseTest {
         assertEquals(1, progressRepo.deleteProgress("in-1"));
         assertNull(progressRepo.getProgressForCard("in-1"));
     }
+
+    @Test
+    public void bookmarksAndStatusSurviveAppRestart() {
+        assertTrue(flashcardRepo.toggleBookmark("jp-1"));
+        progressRepo.recordCardReview("jp-1", true);
+        progressRepo.recordCardReview("cn-1", false);
+
+        // Simulate app restart by closing and reopening SQLiteOpenHelper
+        dbHelper.close();
+        CardoraDbHelper restartedHelper = new CardoraDbHelper(context);
+        FlashcardRepository restartedFlashcardRepo = new FlashcardRepository(restartedHelper);
+
+        assertTrue(restartedFlashcardRepo.isBookmarked("jp-1"));
+        assertEquals(1, restartedFlashcardRepo.getBookmarkedFlashcards().size());
+        assertEquals("jp-1", restartedFlashcardRepo.getBookmarkedFlashcards().get(0).getId());
+        assertEquals(1, restartedFlashcardRepo.getFlashcardsByMasteryStatus(true).size());
+        assertEquals(1, restartedFlashcardRepo.getFlashcardsByMasteryStatus(false).size());
+
+        // Remove bookmark and verify removal survives restart
+        assertEquals(1, restartedFlashcardRepo.removeBookmark("jp-1"));
+        restartedHelper.close();
+
+        CardoraDbHelper thirdHelper = new CardoraDbHelper(context);
+        FlashcardRepository thirdRepo = new FlashcardRepository(thirdHelper);
+        assertFalse(thirdRepo.isBookmarked("jp-1"));
+        assertTrue(thirdRepo.getBookmarkedFlashcards().isEmpty());
+        thirdHelper.close();
+    }
 }

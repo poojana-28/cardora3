@@ -96,6 +96,14 @@
 
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnManageBookmarks"
+            style="@style/Widget.Cardora.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:text="@string/action_manage_bookmarks" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

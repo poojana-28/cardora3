@@ -103,4 +103,20 @@ public class MainActivityUiTest {
         onView(withId(R.id.nav_flashcards)).perform(click());
         onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
     }
+
+    @Test
+    public void bookmarksScreenSupportsStatusFilterAndRemoval() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.btnBookmarkCard)).perform(click());
+
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.btnManageBookmarks)).perform(scrollTo(), click());
+
+        onView(withId(R.id.chipGroupStatusFilter)).check(matches(isDisplayed()));
+        onView(withId(R.id.btnRemoveBookmark)).perform(click());
+        onView(withId(R.id.tvBookmarksEmpty)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.chipStatusMastered)).perform(click());
+        onView(withId(R.id.tvBookmarksEmpty)).check(matches(isDisplayed()));
+    }
 }

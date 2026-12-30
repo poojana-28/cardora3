@@ -22,6 +22,7 @@ public class MainViewModel extends AndroidViewModel {
     private final QuizRepository quizRepository;
 
     private final MutableLiveData<Integer> selectedTabId = new MutableLiveData<>(R.id.nav_home);
+    private final MutableLiveData<Boolean> openBookmarksEvent = new MutableLiveData<>(false);
     private final MutableLiveData<String> selectedDeckId = new MutableLiveData<>();
     private final MutableLiveData<Integer> cardsReviewedCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> quizCorrectCount = new MutableLiveData<>(0);
@@ -43,10 +44,19 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     public void navigateToTab(int menuItemId) {
+        openBookmarksEvent.setValue(false);
         Integer current = selectedTabId.getValue();
         if (current == null || current != menuItemId) {
             selectedTabId.setValue(menuItemId);
         }
+    }
+
+    public LiveData<Boolean> getOpenBookmarksEvent() {
+        return openBookmarksEvent;
+    }
+
+    public void openBookmarksScreen() {
+        openBookmarksEvent.setValue(true);
     }
 
     public LiveData<String> getSelectedDeckId() {

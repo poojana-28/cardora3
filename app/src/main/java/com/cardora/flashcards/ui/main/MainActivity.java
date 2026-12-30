@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.cardora.flashcards.R;
 import com.cardora.flashcards.databinding.ActivityMainBinding;
+import com.cardora.flashcards.ui.bookmarks.BookmarksFragment;
 import com.cardora.flashcards.ui.flashcards.FlashcardsFragment;
 import com.cardora.flashcards.ui.home.HomeFragment;
 import com.cardora.flashcards.ui.learn.LearnFragment;
@@ -30,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG_QUIZ = "tab_quiz";
     private static final String TAG_LEARN = "tab_learn";
     private static final String TAG_PROFILE = "tab_profile";
+    private static final String TAG_BOOKMARKS = "tab_bookmarks";
 
     private ActivityMainBinding binding;
     private MainViewModel mainViewModel;
@@ -60,8 +62,18 @@ public class MainActivity extends AppCompatActivity {
         });
 
         mainViewModel.getSelectedTabId().observe(this, tabId -> {
-            if (tabId != null && binding.bottomNavigation.getSelectedItemId() != tabId) {
-                binding.bottomNavigation.setSelectedItemId(tabId);
+            if (tabId != null) {
+                if (binding.bottomNavigation.getSelectedItemId() != tabId) {
+                    binding.bottomNavigation.setSelectedItemId(tabId);
+                } else if (TAG_BOOKMARKS.equals(activeTag)) {
+                    switchToTag(tagForMenuId(tabId));
+                }
+            }
+        });
+
+        mainViewModel.getOpenBookmarksEvent().observe(this, shouldOpen -> {
+            if (Boolean.TRUE.equals(shouldOpen)) {
+                switchToTag(TAG_BOOKMARKS);
             }
         });
     }
@@ -97,6 +109,8 @@ public class MainActivity extends AppCompatActivity {
                 return new LearnFragment();
             case TAG_PROFILE:
                 return new ProfileFragment();
+            case TAG_BOOKMARKS:
+                return new BookmarksFragment();
             case TAG_HOME:
             default:
                 return new HomeFragment();

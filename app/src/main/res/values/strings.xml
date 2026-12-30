@@ -69,4 +69,14 @@
     <string name="stat_quiz_score">Quiz Correct</string>
     <string name="stat_decks_available">Decks Available</string>
     <string name="stat_daily_streak">Day Streak</string>
+    <string name="action_manage_bookmarks">Saved &amp; Status Filter</string>
+
+    <!-- Bookmarks & Status Screen -->
+    <string name="bookmarks_title">Saved &amp; Study Status</string>
+    <string name="bookmarks_subtitle">Filter flashcards by bookmark or mastery status</string>
+    <string name="status_bookmarked">Bookmarked</string>
+    <string name="status_mastered">Mastered</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="action_remove_bookmark">Remove Bookmark</string>
+    <string name="bookmarks_empty_message">No flashcards match this status yet.</string>
 </resources>

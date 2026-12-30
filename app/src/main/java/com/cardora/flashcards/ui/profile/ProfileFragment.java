@@ -58,6 +58,9 @@ public class ProfileFragment extends Fragment {
                 count -> binding.statQuizCorrect.tvStatValue.setText(String.valueOf(count)));
         mainViewModel.getStreakDays().observe(getViewLifecycleOwner(),
                 days -> binding.statDailyStreak.tvStatValue.setText(String.valueOf(days)));
+
+        binding.btnManageBookmarks.setOnClickListener(
+                v -> mainViewModel.openBookmarksScreen());
     }
 
     @Override

@@ -202,6 +202,38 @@ public class FlashcardRepository {
         return result;
     }
 
+    public List<CulturalCard> getBookmarkedFlashcards() {
+        List<CulturalCard> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "SELECT f.* FROM " + FlashcardEntry.TABLE_NAME + " f "
+                + "INNER JOIN " + BookmarkEntry.TABLE_NAME + " b "
+                + "ON f." + FlashcardEntry.COL_ID + " = b." + BookmarkEntry.COL_CARD_ID + " "
+                + "ORDER BY b." + BookmarkEntry.COL_CREATED_AT + " DESC";
+        try (Cursor cursor = db.rawQuery(sql, null)) {
+            while (cursor.moveToNext()) {
+                result.add(readFlashcard(cursor));
+            }
+        }
+        return result;
+    }
+
+    public List<CulturalCard> getFlashcardsByMasteryStatus(boolean mastered) {
+        List<CulturalCard> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "SELECT f.* FROM " + FlashcardEntry.TABLE_NAME + " f "
+                + "INNER JOIN " + com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry.TABLE_NAME + " p "
+                + "ON f." + FlashcardEntry.COL_ID + " = p."
+                + com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry.COL_CARD_ID + " "
+                + "WHERE p." + com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry.COL_MASTERED + " = ? "
+                + "ORDER BY p." + com.cardora.flashcards.data.db.CardoraContract.StudyProgressEntry.COL_LAST_REVIEWED_AT + " DESC";
+        try (Cursor cursor = db.rawQuery(sql, new String[]{mastered ? "1" : "0"})) {
+            while (cursor.moveToNext()) {
+                result.add(readFlashcard(cursor));
+            }
+        }
+        return result;
+    }
+
     // ---- Deck Helpers ----
 
     public List<CultureDeck> getAllDecks() {
