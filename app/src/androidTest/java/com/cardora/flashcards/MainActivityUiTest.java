@@ -144,11 +144,16 @@ public class MainActivityUiTest {
     public void quizScreenDisplaysFourOptionsDifficultyAndExplanation() {
         onView(withId(R.id.nav_quiz)).perform(click());
         onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 1 of 42"))));
+        onView(withId(R.id.progressQuiz)).check(matches(isDisplayed()));
         onView(withId(R.id.chipQuizDifficulty)).check(matches(isDisplayed()));
-        onView(withId(R.id.btnOption4)).check(matches(isDisplayed()));
+        onView(withId(R.id.btnOption1)).check(matches(withText(containsString("A. "))));
+        onView(withId(R.id.btnOption4)).check(matches(withText(containsString("D. "))));
 
         onView(withId(R.id.btnOption1)).perform(click());
         onView(withId(R.id.layoutQuizFeedbackBox)).check(matches(isDisplayed()));
         onView(withId(R.id.tvQuizExplanation)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.btnNextQuestion)).perform(scrollTo(), click());
+        onView(withId(R.id.tvQuizCounter)).check(matches(withText(containsString("Question 2 of 42"))));
     }
 }

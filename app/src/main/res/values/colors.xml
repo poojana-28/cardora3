@@ -64,4 +64,12 @@
 
     <!-- Launcher Icon Colors -->
     <color name="ic_launcher_background">#5B3CC4</color>
+
+    <!-- Quiz Selection Feedback Colors -->
+    <color name="cardora_success_container">#DCFCE7</color>
+    <color name="cardora_success_onContainer">#14532D</color>
+    <color name="cardora_success_stroke">#16A34A</color>
+    <color name="cardora_error_container">#FEE2E2</color>
+    <color name="cardora_error_onContainer">#7F1D1D</color>
+    <color name="cardora_error_stroke">#DC2626</color>
 </resources>

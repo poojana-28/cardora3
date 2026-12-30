@@ -56,6 +56,7 @@
 
         </com.google.android.material.chip.ChipGroup>
 
+        <!-- Score & Question Counter Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,6 +90,17 @@
 
         </LinearLayout>
 
+        <!-- Quiz Progress Indicator -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressQuiz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="@color/md_theme_light_primaryContainer"
+            app:trackCornerRadius="@dimen/radius_pill" />
+
+        <!-- Question Card -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Cardora.Card.Elevated"
             android:layout_width="match_parent"
@@ -121,38 +133,40 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Four Answer Options -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption1"
-            style="@style/Widget.Cardora.Button.Tonal"
+            style="@style/Widget.Cardora.Button.QuizOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            tools:text="Option A" />
+            tools:text="A. Option 1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption2"
-            style="@style/Widget.Cardora.Button.Tonal"
+            style="@style/Widget.Cardora.Button.QuizOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Option B" />
+            tools:text="B. Option 2" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption3"
-            style="@style/Widget.Cardora.Button.Tonal"
+            style="@style/Widget.Cardora.Button.QuizOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Option C" />
+            tools:text="C. Option 3" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOption4"
-            style="@style/Widget.Cardora.Button.Tonal"
+            style="@style/Widget.Cardora.Button.QuizOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            tools:text="Option D" />
+            tools:text="D. Option 4" />
 
+        <!-- Selection Feedback & Explanation -->
         <LinearLayout
             android:id="@+id/layoutQuizFeedbackBox"
             android:layout_width="match_parent"

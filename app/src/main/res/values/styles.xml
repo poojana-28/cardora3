@@ -36,6 +36,20 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.Pill</item>
     </style>
 
+    <style name="Widget.Cardora.Button.QuizOption" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingHorizontal">@dimen/spacing_md</item>
+        <item name="android:paddingVertical">@dimen/spacing_sm</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cardora.BodyMedium</item>
+        <item name="android:textColor">@color/md_theme_light_onSurface</item>
+        <item name="backgroundTint">@color/md_theme_light_surfaceContainerLow</item>
+        <item name="strokeColor">@color/md_theme_light_outlineVariant</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">@dimen/radius_medium</item>
+    </style>
+
     <style name="Widget.Cardora.Chip.Category" parent="Widget.Material3.Chip.Assist">
         <item name="chipBackgroundColor">@color/md_theme_light_secondaryContainer</item>
         <item name="android:textColor">@color/md_theme_light_onSecondaryContainer</item>
