@@ -19,7 +19,7 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:layout_marginEnd="@dimen/spacing_md"
-            android:contentDescription="@string/daily_challenges_title"
+            android:importantForAccessibility="no"
             android:src="@drawable/ic_daily_challenge"
             android:tint="@color/md_theme_light_primary" />
 

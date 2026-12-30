@@ -23,7 +23,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="@dimen/spacing_sm"
-                android:contentDescription="@string/achievements_section_title"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_badge_trophy"
                 android:tint="@color/md_theme_light_primary" />
 

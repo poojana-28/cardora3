@@ -37,7 +37,8 @@
         android:id="@+id/bottomNavigation"
         style="@style/Widget.Cardora.BottomNavigation"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
         android:layout_gravity="bottom"
         app:menu="@menu/menu_bottom_nav" />
 

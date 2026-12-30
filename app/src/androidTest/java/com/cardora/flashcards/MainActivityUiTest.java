@@ -233,4 +233,17 @@ public class MainActivityUiTest {
         onView(withId(R.id.tvGlobalSearchCount)).check(matches(isDisplayed()));
         onView(withId(R.id.rvGlobalSearchResults)).check(matches(isDisplayed()));
     }
+
+    @Test
+    public void activityRecreationPreservesSelectedScreenAndState() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.btnNextCard)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
+
+        // Simulate configuration/orientation change via ActivityScenario.recreate()
+        activityRule.getScenario().recreate();
+
+        onView(withId(R.id.cardFlashcard)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 2 of"))));
+    }
 }

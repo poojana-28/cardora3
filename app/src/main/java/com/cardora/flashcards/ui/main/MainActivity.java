@@ -54,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (savedInstanceState != null) {
             activeTag = savedInstanceState.getString(KEY_ACTIVE_TAG, TAG_HOME);
+            switchToTag(activeTag);
         } else {
             switchToTag(TAG_HOME);
         }

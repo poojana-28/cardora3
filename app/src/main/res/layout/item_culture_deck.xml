@@ -26,7 +26,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginEnd="@dimen/spacing_sm"
-                android:contentDescription="@string/learn_title"
+                android:importantForAccessibility="no"
                 tools:src="@drawable/img_culture_indian" />
 
             <com.google.android.material.chip.Chip
