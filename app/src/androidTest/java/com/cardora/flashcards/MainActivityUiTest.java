@@ -206,5 +206,9 @@ public class MainActivityUiTest {
         onView(withId(R.id.statQuizCorrect)).check(matches(isDisplayed()));
         onView(withId(R.id.statQuizIncorrect)).check(matches(isDisplayed()));
         onView(withId(R.id.statQuizAccuracy)).check(matches(isDisplayed()));
+        onView(withId(R.id.tvAchievementsSummary))
+                .perform(scrollTo())
+                .check(matches(withText(containsString("of 6 unlocked"))));
+        onView(withId(R.id.rvProfileAchievements)).perform(scrollTo()).check(matches(isDisplayed()));
     }
 }

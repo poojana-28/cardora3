@@ -343,4 +343,41 @@ public class CardoraDatabaseTest {
         assertEquals(2, quizRepo.getTotalIncorrectAnswers());
         assertEquals(80, quizRepo.getOverallQuizAccuracyPercent());
     }
+
+    @Test
+    public void achievementsAutoUnlockAndPersistFromActualProgress() {
+        ChallengeRepository challengeRepo = new ChallengeRepository(dbHelper);
+        assertEquals(6, progressRepo.getAllAchievements().size());
+        assertEquals(0, progressRepo.getUnlockedAchievementsCount());
+
+        // 1. Learning milestone (1 studied card -> unlocks First Cultural Spark, +25 pts)
+        progressRepo.recordCardReview("in-1", false);
+        // 2. Completed quiz milestone (1 quiz -> unlocks Quiz Apprentice, +50 pts)
+        quizRepo.recordScore("ALL", 5, 5);
+        // 3. Daily challenge milestone (1 completed -> unlocks Daily Challenge Winner, +75 pts)
+        List<DailyChallenge> challenges = challengeRepo.getOrCreateTodaysChallenges();
+        DailyChallenge easy = challenges.get(0);
+        QuizQuestion easyQ = challengeRepo.getQuestionForChallenge(easy);
+        challengeRepo.submitChallengeAnswer(easy.getId(), easyQ.getCorrectOptionIndex());
+        // 4. Bookmarked cards milestone (2 bookmarks -> unlocks Heritage Collector, +50 pts)
+        flashcardRepo.toggleBookmark("in-1");
+        flashcardRepo.toggleBookmark("jp-1");
+
+        List<Achievement> unlocked = progressRepo.evaluateAndUnlockAchievements(
+                flashcardRepo, quizRepo, challengeRepo);
+        assertEquals(4, unlocked.size());
+        assertEquals(4, progressRepo.getUnlockedAchievementsCount());
+        assertEquals(200, progressRepo.getTotalAchievementRewardPoints());
+
+        // Verify persistence across restart
+        dbHelper.close();
+        CardoraDbHelper reopened = new CardoraDbHelper(context);
+        ProgressRepository reopenedProgress = new ProgressRepository(reopened);
+        assertEquals(4, reopenedProgress.getUnlockedAchievementsCount());
+        assertTrue(reopenedProgress.getAchievementById("ach-first-flip").isUnlocked());
+        assertTrue(reopenedProgress.getAchievementById("ach-quiz-starter").isUnlocked());
+        assertTrue(reopenedProgress.getAchievementById("ach-daily-champion").isUnlocked());
+        assertTrue(reopenedProgress.getAchievementById("ach-collector").isUnlocked());
+        reopened.close();
+    }
 }

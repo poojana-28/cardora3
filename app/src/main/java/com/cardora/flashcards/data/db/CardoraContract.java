@@ -11,7 +11,7 @@ public final class CardoraContract {
     }
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 5;
+    public static final int DATABASE_VERSION = 6;
 
     public static final class CategoryEntry implements BaseColumns {
         public static final String TABLE_NAME = "categories";
@@ -75,6 +75,8 @@ public final class CardoraContract {
         public static final String COL_ID = "id";
         public static final String COL_TITLE = "title";
         public static final String COL_DESCRIPTION = "description";
+        public static final String COL_BADGE_CATEGORY = "badge_category";
+        public static final String COL_REWARD_POINTS = "reward_points";
         public static final String COL_TARGET_COUNT = "target_count";
         public static final String COL_CURRENT_COUNT = "current_count";
         public static final String COL_UNLOCKED = "unlocked";

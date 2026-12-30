@@ -216,6 +216,7 @@ public class LearnFragment extends Fragment {
                     ChallengeRepository.SubmissionResult result =
                             challengeRepository.submitChallengeAnswer(challenge.getId(), selected[0]);
                     if (result.isCorrect()) {
+                        mainViewModel.refreshAchievements();
                         Snackbar.make(
                                 binding.getRoot(),
                                 getString(R.string.challenge_correct_reward, result.getPointsAwarded())

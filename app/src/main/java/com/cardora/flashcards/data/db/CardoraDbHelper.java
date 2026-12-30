@@ -103,6 +103,8 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
                 + AchievementEntry.COL_ID + " TEXT PRIMARY KEY, "
                 + AchievementEntry.COL_TITLE + " TEXT NOT NULL, "
                 + AchievementEntry.COL_DESCRIPTION + " TEXT NOT NULL, "
+                + AchievementEntry.COL_BADGE_CATEGORY + " TEXT NOT NULL DEFAULT 'Learning', "
+                + AchievementEntry.COL_REWARD_POINTS + " INTEGER NOT NULL DEFAULT 50, "
                 + AchievementEntry.COL_TARGET_COUNT + " INTEGER NOT NULL, "
                 + AchievementEntry.COL_CURRENT_COUNT + " INTEGER NOT NULL DEFAULT 0, "
                 + AchievementEntry.COL_UNLOCKED + " INTEGER NOT NULL DEFAULT 0, "

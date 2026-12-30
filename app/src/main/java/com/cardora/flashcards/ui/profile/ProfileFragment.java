@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.cardora.flashcards.CardoraApplication;
 import com.cardora.flashcards.R;
@@ -17,7 +18,10 @@ import com.cardora.flashcards.data.repository.FlashcardRepository;
 import com.cardora.flashcards.data.repository.ProgressRepository;
 import com.cardora.flashcards.data.repository.QuizRepository;
 import com.cardora.flashcards.databinding.FragmentProfileBinding;
+import com.cardora.flashcards.model.Achievement;
 import com.cardora.flashcards.ui.main.MainViewModel;
+
+import java.util.List;
 
 /**
  * Profile destination displaying SQLite-backed learning statistics: studied cards,
@@ -63,6 +67,8 @@ public class ProfileFragment extends Fragment {
         binding.statQuizAccuracy.tvStatLabel.setText(R.string.stat_quiz_accuracy);
         binding.statChallengePoints.tvStatLabel.setText(R.string.stat_challenge_points);
 
+        binding.rvProfileAchievements.setLayoutManager(new LinearLayoutManager(requireContext()));
+
         mainViewModel.getCardsReviewedCount().observe(getViewLifecycleOwner(), count -> refreshStats());
         mainViewModel.getQuizCorrectCount().observe(getViewLifecycleOwner(), count -> refreshStats());
 
@@ -90,13 +96,17 @@ public class ProfileFragment extends Fragment {
         if (binding == null) {
             return;
         }
+        progressRepository.evaluateAndUnlockAchievements(
+                flashcardRepository, quizRepository, challengeRepository);
+
         int totalCards = flashcardRepository.getAllFlashcards().size();
         int studiedCards = progressRepository.getUniqueStudiedCardsCount();
         int completedQuizzes = quizRepository.getCompletedQuizzesCount();
         int correctAnswers = quizRepository.getTotalCorrectAnswers();
         int incorrectAnswers = quizRepository.getTotalIncorrectAnswers();
         int accuracyPercent = quizRepository.getOverallQuizAccuracyPercent();
-        int challengePoints = challengeRepository.getTotalRewardPoints();
+        int totalPoints = challengeRepository.getTotalRewardPoints()
+                + progressRepository.getTotalAchievementRewardPoints();
 
         int overallPercent = totalCards > 0
                 ? Math.min(100, Math.round((studiedCards * 100f) / totalCards))
@@ -123,7 +133,13 @@ public class ProfileFragment extends Fragment {
         binding.statQuizIncorrect.tvStatValue.setText(String.valueOf(incorrectAnswers));
         binding.statQuizAccuracy.tvStatValue.setText(
                 getString(R.string.profile_overall_progress_percent_format, accuracyPercent));
-        binding.statChallengePoints.tvStatValue.setText(String.valueOf(challengePoints));
+        binding.statChallengePoints.tvStatValue.setText(String.valueOf(totalPoints));
+
+        List<Achievement> achievements = progressRepository.getAllAchievements();
+        int unlockedCount = progressRepository.getUnlockedAchievementsCount();
+        binding.tvAchievementsSummary.setText(getString(
+                R.string.achievements_unlocked_count_format, unlockedCount, achievements.size()));
+        binding.rvProfileAchievements.setAdapter(new AchievementAdapter(achievements));
     }
 
     @Override

@@ -561,13 +561,17 @@ public final class CulturalSeedData {
 
     private static void seedAchievements(SQLiteDatabase db) {
         insertAchievement(db, "ach-first-flip", "First Cultural Spark",
-                "Review your first cultural flashcard.", 1);
-        insertAchievement(db, "ach-quiz-starter", "Curious Mind",
-                "Answer 3 cultural quiz questions correctly.", 3);
-        insertAchievement(db, "ach-collector", "Heritage Collector",
-                "Bookmark 2 cultural flashcards for quick review.", 2);
+                "Study your first cultural flashcard.", "Learning", 25, 1);
         insertAchievement(db, "ach-globe-trotter", "Global Explorer",
-                "Review 20 cultural flashcards across world traditions.", 20);
+                "Study 10 distinct cultural flashcards across world traditions.", "Learning", 100, 10);
+        insertAchievement(db, "ach-quiz-starter", "Quiz Apprentice",
+                "Complete your first cultural quiz session.", "Quiz", 50, 1);
+        insertAchievement(db, "ach-quiz-master", "Cultural Quiz Master",
+                "Answer 10 cultural quiz questions correctly.", "Quiz", 150, 10);
+        insertAchievement(db, "ach-daily-champion", "Daily Challenge Winner",
+                "Complete a daily cultural challenge.", "Challenge", 75, 1);
+        insertAchievement(db, "ach-collector", "Heritage Collector",
+                "Bookmark 2 cultural flashcards for quick review.", "Bookmark", 50, 2);
     }
 
     private static void seedArticles(SQLiteDatabase db) {
@@ -702,11 +706,14 @@ public final class CulturalSeedData {
     }
 
     private static void insertAchievement(
-            SQLiteDatabase db, String id, String title, String description, int targetCount) {
+            SQLiteDatabase db, String id, String title, String description,
+            String badgeCategory, int rewardPoints, int targetCount) {
         ContentValues cv = new ContentValues();
         cv.put(AchievementEntry.COL_ID, id);
         cv.put(AchievementEntry.COL_TITLE, title);
         cv.put(AchievementEntry.COL_DESCRIPTION, description);
+        cv.put(AchievementEntry.COL_BADGE_CATEGORY, badgeCategory);
+        cv.put(AchievementEntry.COL_REWARD_POINTS, rewardPoints);
         cv.put(AchievementEntry.COL_TARGET_COUNT, targetCount);
         cv.put(AchievementEntry.COL_CURRENT_COUNT, 0);
         cv.put(AchievementEntry.COL_UNLOCKED, 0);

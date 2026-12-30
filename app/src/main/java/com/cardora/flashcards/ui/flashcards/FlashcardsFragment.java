@@ -108,12 +108,8 @@ public class FlashcardsFragment extends Fragment {
         binding.btnBookmarkCard.setOnClickListener(v -> {
             if (!cards.isEmpty()) {
                 CulturalCard card = cards.get(currentIndex);
-                boolean bookmarked = flashcardRepository.toggleBookmark(card.getId());
-                if (bookmarked) {
-                    ((CardoraApplication) requireActivity().getApplication())
-                            .getProgressRepository()
-                            .incrementAchievementProgress("ach-collector", 1);
-                }
+                flashcardRepository.toggleBookmark(card.getId());
+                mainViewModel.refreshAchievements();
                 updateBookmarkIcon(card.getId());
             }
         });

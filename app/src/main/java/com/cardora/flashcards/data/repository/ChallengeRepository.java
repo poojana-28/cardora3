@@ -186,6 +186,19 @@ public class ChallengeRepository {
         return 0;
     }
 
+    public int getCompletedChallengesCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COUNT(*) FROM " + DailyChallengeEntry.TABLE_NAME
+                        + " WHERE " + DailyChallengeEntry.COL_COMPLETED + " = 1",
+                null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
     private void createChallengeIfMissing(String dateKey, String difficulty, int points) {
         String id = dateKey + "-" + difficulty;
         if (getChallengeById(id) != null) {
