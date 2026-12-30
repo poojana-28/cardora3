@@ -1,53 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material Design 3 Light Color Tokens (Warm Cultural Palette) -->
-    <color name="md_theme_light_primary">#8F4C38</color>
+    <!-- Cardora Brand Palette: Purple, Indigo & Lavender -->
+    <color name="cardora_purple_primary">#5B3CC4</color>
+    <color name="cardora_purple_dark">#3F2496</color>
+    <color name="cardora_indigo_secondary">#3F51B5</color>
+    <color name="cardora_lavender_accent">#8E6CEF</color>
+    <color name="cardora_lavender_soft">#E8DEFF</color>
+    <color name="cardora_indigo_soft">#DEE1FF</color>
+
+    <!-- Material Design 3 Light Color Tokens -->
+    <color name="md_theme_light_primary">#5B3CC4</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_primaryContainer">#FFDBD1</color>
-    <color name="md_theme_light_onPrimaryContainer">#3A0B01</color>
+    <color name="md_theme_light_primaryContainer">#E8DEFF</color>
+    <color name="md_theme_light_onPrimaryContainer">#1B0063</color>
 
-    <color name="md_theme_light_secondary">#2A6B6E</color>
+    <color name="md_theme_light_secondary">#3F51B5</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_secondaryContainer">#B0EEF0</color>
-    <color name="md_theme_light_onSecondaryContainer">#002022</color>
+    <color name="md_theme_light_secondaryContainer">#DEE1FF</color>
+    <color name="md_theme_light_onSecondaryContainer">#0B1A5C</color>
 
-    <color name="md_theme_light_tertiary">#7D5700</color>
+    <color name="md_theme_light_tertiary">#8E6CEF</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#FFDEAC</color>
-    <color name="md_theme_light_onTertiaryContainer">#271900</color>
+    <color name="md_theme_light_tertiaryContainer">#F1E8FF</color>
+    <color name="md_theme_light_onTertiaryContainer">#2A1261</color>
 
-    <color name="md_theme_light_background">#FFF8F6</color>
-    <color name="md_theme_light_onBackground">#231917</color>
-    <color name="md_theme_light_surface">#FFF8F6</color>
-    <color name="md_theme_light_onSurface">#231917</color>
-    <color name="md_theme_light_surfaceVariant">#F5DDD7</color>
-    <color name="md_theme_light_onSurfaceVariant">#53433F</color>
-    <color name="md_theme_light_outline">#85736E</color>
+    <color name="md_theme_light_background">#FAF8FF</color>
+    <color name="md_theme_light_onBackground">#1B1926</color>
+    <color name="md_theme_light_surface">#FAF8FF</color>
+    <color name="md_theme_light_onSurface">#1B1926</color>
+    <color name="md_theme_light_surfaceVariant">#EAE4F7</color>
+    <color name="md_theme_light_onSurfaceVariant">#494559</color>
+    <color name="md_theme_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_light_surfaceContainerLow">#F4F0FC</color>
+    <color name="md_theme_light_surfaceContainer">#EEE9F8</color>
+    <color name="md_theme_light_surfaceContainerHigh">#E7E1F4</color>
+    <color name="md_theme_light_outline">#7A758B</color>
+    <color name="md_theme_light_outlineVariant">#CBC4D8</color>
 
     <!-- Material Design 3 Dark Color Tokens -->
-    <color name="md_theme_dark_primary">#FFB5A0</color>
-    <color name="md_theme_dark_onPrimary">#561F0F</color>
-    <color name="md_theme_dark_primaryContainer">#723523</color>
-    <color name="md_theme_dark_onPrimaryContainer">#FFDBD1</color>
+    <color name="md_theme_dark_primary">#CEBDFF</color>
+    <color name="md_theme_dark_onPrimary">#2E0A8F</color>
+    <color name="md_theme_dark_primaryContainer">#4426A8</color>
+    <color name="md_theme_dark_onPrimaryContainer">#E8DEFF</color>
 
-    <color name="md_theme_dark_secondary">#94D2D4</color>
-    <color name="md_theme_dark_onSecondary">#003739</color>
-    <color name="md_theme_dark_secondaryContainer">#085255</color>
-    <color name="md_theme_dark_onSecondaryContainer">#B0EEF0</color>
+    <color name="md_theme_dark_secondary">#BAC3FF</color>
+    <color name="md_theme_dark_onSecondary">#162478</color>
+    <color name="md_theme_dark_secondaryContainer">#2A3A94</color>
+    <color name="md_theme_dark_onSecondaryContainer">#DEE1FF</color>
 
-    <color name="md_theme_dark_tertiary">#F7BD48</color>
-    <color name="md_theme_dark_onTertiary">#422C00</color>
-    <color name="md_theme_dark_tertiaryContainer">#5F4100</color>
-    <color name="md_theme_dark_onTertiaryContainer">#FFDEAC</color>
+    <color name="md_theme_dark_tertiary">#D7C4FF</color>
+    <color name="md_theme_dark_onTertiary">#3E1F8A</color>
+    <color name="md_theme_dark_tertiaryContainer">#5A38B2</color>
+    <color name="md_theme_dark_onTertiaryContainer">#F1E8FF</color>
 
-    <color name="md_theme_dark_background">#1A110F</color>
-    <color name="md_theme_dark_onBackground">#F1DFDA</color>
-    <color name="md_theme_dark_surface">#1A110F</color>
-    <color name="md_theme_dark_onSurface">#F1DFDA</color>
-    <color name="md_theme_dark_surfaceVariant">#53433F</color>
-    <color name="md_theme_dark_onSurfaceVariant">#D8C2BC</color>
-    <color name="md_theme_dark_outline">#A08C87</color>
+    <color name="md_theme_dark_background">#14121D</color>
+    <color name="md_theme_dark_onBackground">#E6E1F0</color>
+    <color name="md_theme_dark_surface">#14121D</color>
+    <color name="md_theme_dark_onSurface">#E6E1F0</color>
+    <color name="md_theme_dark_surfaceVariant">#494559</color>
+    <color name="md_theme_dark_onSurfaceVariant">#CBC4D8</color>
+    <color name="md_theme_dark_outline">#948EA5</color>
+    <color name="md_theme_dark_outlineVariant">#494559</color>
 
     <!-- Launcher Icon Colors -->
-    <color name="ic_launcher_background">#8F4C38</color>
+    <color name="ic_launcher_background">#5B3CC4</color>
 </resources>

@@ -4,9 +4,11 @@
     <string name="home_subtitle">Cultural Flashcards</string>
     <string name="welcome_title">Explore World Cultures</string>
     <string name="welcome_description">Discover traditions, greetings, proverbs, and heritage through interactive cultural flashcards.</string>
+    <string name="featured_badge">Featured Card</string>
     <string name="sample_card_region">Japan • Etiquette</string>
     <string name="sample_card_term">Omotenashi (おもてなし)</string>
     <string name="sample_card_meaning">Wholehearted hospitality—anticipating a guest\'s needs without expecting anything in return.</string>
     <string name="action_start_learning">Start Learning</string>
+    <string name="action_browse_decks">Browse Decks</string>
     <string name="deck_count_format">%1$d cultural decks ready</string>
 </resources>

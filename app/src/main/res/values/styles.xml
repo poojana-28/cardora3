@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reusable Component Styles -->
+    <style name="Widget.Cardora.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Cardora.TitleLarge</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.Cardora.LabelMedium</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.Cardora.Card.Elevated" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/md_theme_light_surfaceContainerLowest</item>
+        <item name="cardCornerRadius">@dimen/radius_large</item>
+        <item name="cardElevation">@dimen/card_elevation_default</item>
+        <item name="strokeColor">@color/md_theme_light_outlineVariant</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.LargeComponent</item>
+    </style>
+
+    <style name="Widget.Cardora.Card.Tonal" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/md_theme_light_primaryContainer</item>
+        <item name="cardCornerRadius">@dimen/radius_medium</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.MediumComponent</item>
+    </style>
+
+    <style name="Widget.Cardora.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_min_height</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cardora.LabelLarge</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.Pill</item>
+    </style>
+
+    <style name="Widget.Cardora.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_min_height</item>
+        <item name="android:textAppearance">@style/TextAppearance.Cardora.LabelLarge</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.Pill</item>
+    </style>
+
+    <style name="Widget.Cardora.Chip.Category" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/md_theme_light_secondaryContainer</item>
+        <item name="android:textColor">@color/md_theme_light_onSecondaryContainer</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Cardora.Pill</item>
+    </style>
+</resources>

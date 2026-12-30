@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Base.Theme.Cardora" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Color Scheme -->
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
@@ -23,6 +24,28 @@
         <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
         <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_light_outlineVariant</item>
+
+        <!-- System Bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Cardora.DisplayMedium</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Cardora.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Cardora.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Cardora.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Cardora.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Cardora.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Cardora.BodyMedium</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Cardora.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Cardora.LabelMedium</item>
+
+        <!-- Shapes -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Cardora.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Cardora.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Cardora.LargeComponent</item>
     </style>
 
     <style name="Theme.Cardora" parent="Base.Theme.Cardora" />

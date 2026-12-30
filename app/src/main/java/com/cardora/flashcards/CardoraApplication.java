@@ -2,13 +2,14 @@ package com.cardora.flashcards;
 
 import android.app.Application;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 import com.cardora.flashcards.data.repository.FlashcardRepository;
-import com.google.android.material.color.DynamicColors;
 
 /**
  * Application entry point for Cardora Cultural Flashcards.
- * Applies Material Design 3 dynamic color theming where supported and
- * initializes core app-level dependencies.
+ * Enforces consistent light-theme styling with the purple, indigo, and lavender palette
+ * and initializes core app-level dependencies.
  */
 public class CardoraApplication extends Application {
 
@@ -17,7 +18,7 @@ public class CardoraApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        DynamicColors.applyToActivitiesIfAvailable(this);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         flashcardRepository = new FlashcardRepository();
     }
 

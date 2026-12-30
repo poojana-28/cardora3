@@ -37,10 +37,12 @@ public class MainActivity extends AppCompatActivity {
 
         CulturalCard featured = repository.getFeaturedCard();
         if (featured != null) {
-            binding.tvCardRegion.setText(
-                    getString(R.string.sample_card_region));
+            binding.chipCardRegion.setText(
+                    featured.getRegion() + " • " + featured.getCategory());
             binding.tvCardTerm.setText(featured.getTerm());
+            binding.tvCardPronunciation.setText(featured.getPronunciation());
             binding.tvCardMeaning.setText(featured.getMeaning());
+            binding.tvCardCulturalNote.setText(featured.getCulturalNote());
         }
 
         int deckCount = repository.getAllDecks().size();
@@ -50,6 +52,14 @@ public class MainActivity extends AppCompatActivity {
                 Snackbar.make(
                         binding.getRoot(),
                         getString(R.string.deck_count_format, deckCount),
+                        Snackbar.LENGTH_SHORT
+                ).show()
+        );
+
+        binding.btnBrowseDecks.setOnClickListener(v ->
+                Snackbar.make(
+                        binding.getRoot(),
+                        getString(R.string.action_browse_decks) + ": " + deckCount,
                         Snackbar.LENGTH_SHORT
                 ).show()
         );

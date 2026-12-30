@@ -4,14 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Stylized flashcard stack emblem -->
+    <!-- Stylized flashcard stack emblem in Lavender & White -->
     <path
-        android:fillColor="#FFDBD1"
+        android:fillColor="#E8DEFF"
         android:pathData="M30,36 L74,36 C77.3,36 80,38.7 80,42 L80,72 C80,75.3 77.3,78 74,78 L30,78 C26.7,78 24,75.3 24,72 L24,42 C24,38.7 26.7,36 30,36 Z" />
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M34,30 L78,30 C81.3,30 84,32.7 84,36 L84,66 C84,69.3 81.3,72 78,72 L34,72 C30.7,72 28,69.3 28,66 L28,36 C28,32.7 30.7,30 34,30 Z" />
     <path
-        android:fillColor="#8F4C38"
+        android:fillColor="#5B3CC4"
         android:pathData="M42,46 L70,46 L70,50 L42,50 Z M42,54 L62,54 L62,58 L42,58 Z" />
 </vector>
