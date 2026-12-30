@@ -45,6 +45,11 @@
     <string name="label_answer_side">Answer &amp; Explanation</string>
     <string name="tap_to_reveal">Tap to reveal answer &amp; explanation</string>
     <string name="tap_to_front">Tap to show cultural prompt</string>
+    <string name="search_flashcards_hint">Search questions, answers, or categories…</string>
+    <string name="flashcards_empty_title">No matching flashcards</string>
+    <string name="flashcards_empty_subtitle">Try a different keyword or clear your active filters.</string>
+    <string name="action_clear_filters">Clear Filters</string>
+    <string name="flashcard_counter_empty">0 results</string>
 
     <!-- Quiz -->
     <string name="quiz_title">Cultural Quiz</string>

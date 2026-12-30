@@ -122,6 +122,53 @@ public class FlashcardRepository {
         return result;
     }
 
+    public List<CulturalCard> searchFlashcards(String query, String categoryId) {
+        List<CulturalCard> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        String trimmedQuery = query != null ? query.trim() : "";
+        boolean hasQuery = !trimmedQuery.isEmpty();
+        boolean hasCategory = categoryId != null && !categoryId.isEmpty() && !"ALL".equals(categoryId);
+
+        StringBuilder selection = new StringBuilder();
+        List<String> args = new ArrayList<>();
+
+        if (hasCategory) {
+            selection.append(FlashcardEntry.COL_CATEGORY_ID).append(" = ?");
+            args.add(categoryId);
+        }
+
+        if (hasQuery) {
+            if (selection.length() > 0) {
+                selection.append(" AND ");
+            }
+            selection.append("(")
+                    .append(FlashcardEntry.COL_TERM).append(" LIKE ? OR ")
+                    .append(FlashcardEntry.COL_PRONUNCIATION).append(" LIKE ? OR ")
+                    .append(FlashcardEntry.COL_MEANING).append(" LIKE ? OR ")
+                    .append(FlashcardEntry.COL_CULTURAL_NOTE).append(" LIKE ? OR ")
+                    .append(FlashcardEntry.COL_CATEGORY_NAME).append(" LIKE ? OR ")
+                    .append(FlashcardEntry.COL_REGION).append(" LIKE ?)");
+            String pattern = "%" + trimmedQuery + "%";
+            for (int i = 0; i < 6; i++) {
+                args.add(pattern);
+            }
+        }
+
+        String selectionStr = selection.length() > 0 ? selection.toString() : null;
+        String[] selectionArgs = args.isEmpty() ? null : args.toArray(new String[0]);
+
+        try (Cursor cursor = db.query(
+                FlashcardEntry.TABLE_NAME, null,
+                selectionStr, selectionArgs,
+                null, null, null)) {
+            while (cursor.moveToNext()) {
+                result.add(readFlashcard(cursor));
+            }
+        }
+        return result;
+    }
+
     public CulturalCard getFlashcardById(String cardId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         try (Cursor cursor = db.query(

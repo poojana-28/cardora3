@@ -191,4 +191,28 @@ public class CardoraDatabaseTest {
         assertTrue(thirdRepo.getBookmarkedFlashcards().isEmpty());
         thirdHelper.close();
     }
+
+    @Test
+    public void searchFlashcardsMatchesQuestionsAnswersAndCategoriesAccurately() {
+        // Search by question/term
+        List<CulturalCard> byTerm = flashcardRepo.searchFlashcards("Omotenashi", "ALL");
+        assertEquals(1, byTerm.size());
+        assertEquals("jp-1", byTerm.get(0).getId());
+
+        // Search by answer/meaning
+        List<CulturalCard> byMeaning = flashcardRepo.searchFlashcards("Festival of Lights", "ALL");
+        assertEquals(1, byMeaning.size());
+        assertEquals("in-1", byMeaning.get(0).getId());
+
+        // Search by category topic ("Festivals") scoped to Indian category
+        List<CulturalCard> byCategory = flashcardRepo.searchFlashcards("Festivals", "deck-indian");
+        assertEquals(2, byCategory.size());
+
+        // Non-matching query returns empty list
+        List<CulturalCard> empty = flashcardRepo.searchFlashcards("zzzz_nonexistent", "ALL");
+        assertTrue(empty.isEmpty());
+
+        // Clearing filters returns all 42 cards
+        assertEquals(42, flashcardRepo.searchFlashcards("", "ALL").size());
+    }
 }

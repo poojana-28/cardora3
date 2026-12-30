@@ -1,6 +1,8 @@
 package com.cardora.flashcards.ui.flashcards;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +34,7 @@ import java.util.Map;
 public class FlashcardsFragment extends Fragment {
 
     private static final String KEY_CATEGORY_ID = "key_category_id";
+    private static final String KEY_SEARCH_QUERY = "key_search_query";
     private static final String KEY_CARD_INDEX = "key_card_index";
     private static final String KEY_IS_FLIPPED = "key_is_flipped";
     private static final String CATEGORY_ALL = "ALL";
@@ -46,9 +49,11 @@ public class FlashcardsFragment extends Fragment {
     private final Map<String, Integer> categoryChipIds = new HashMap<>();
 
     private String selectedCategoryId = CATEGORY_ALL;
+    private String searchQuery = "";
     private int currentIndex = 0;
     private boolean isFlipped = false;
     private boolean suppressChipCallback = false;
+    private boolean suppressSearchCallback = false;
 
     @Nullable
     @Override
@@ -65,6 +70,7 @@ public class FlashcardsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         if (savedInstanceState != null) {
             selectedCategoryId = savedInstanceState.getString(KEY_CATEGORY_ID, CATEGORY_ALL);
+            searchQuery = savedInstanceState.getString(KEY_SEARCH_QUERY, "");
             currentIndex = savedInstanceState.getInt(KEY_CARD_INDEX, 0);
             isFlipped = savedInstanceState.getBoolean(KEY_IS_FLIPPED, false);
         }
@@ -80,8 +86,11 @@ public class FlashcardsFragment extends Fragment {
         binding.cardFlashcard.setCameraDistance(8000f * density);
 
         setupCategoryChips();
+        setupSearchInput();
         loadCards(selectedCategoryId);
         renderCard();
+
+        binding.btnClearFilters.setOnClickListener(v -> clearFilters());
 
         mainViewModel.getSelectedDeckId().observe(getViewLifecycleOwner(), deckId -> {
             if (deckId != null && !deckId.equals(selectedCategoryId)) {
@@ -176,17 +185,59 @@ public class FlashcardsFragment extends Fragment {
 
     private void loadCards(String categoryId) {
         cards.clear();
-        if (CATEGORY_ALL.equals(categoryId)) {
-            cards.addAll(flashcardRepository.getAllFlashcards());
-        } else {
-            cards.addAll(flashcardRepository.getFlashcardsByCategory(categoryId));
-        }
-        if (cards.isEmpty()) {
-            cards.addAll(flashcardRepository.getAllFlashcards());
-        }
+        cards.addAll(flashcardRepository.searchFlashcards(searchQuery, categoryId));
         if (currentIndex >= cards.size()) {
             currentIndex = 0;
         }
+    }
+
+    private void setupSearchInput() {
+        if (!searchQuery.isEmpty()) {
+            suppressSearchCallback = true;
+            binding.etFlashcardSearch.setText(searchQuery);
+            suppressSearchCallback = false;
+        }
+        binding.etFlashcardSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (suppressSearchCallback) {
+                    return;
+                }
+                searchQuery = s != null ? s.toString().trim() : "";
+                currentIndex = 0;
+                isFlipped = false;
+                loadCards(selectedCategoryId);
+                renderCard();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void clearFilters() {
+        searchQuery = "";
+        selectedCategoryId = CATEGORY_ALL;
+        currentIndex = 0;
+        isFlipped = false;
+
+        suppressSearchCallback = true;
+        binding.etFlashcardSearch.setText("");
+        suppressSearchCallback = false;
+
+        Integer allChipId = categoryChipIds.get(CATEGORY_ALL);
+        if (allChipId != null) {
+            suppressChipCallback = true;
+            binding.chipGroupCategories.check(allChipId);
+            suppressChipCallback = false;
+        }
+        loadCards(selectedCategoryId);
+        renderCard();
     }
 
     private void flipCurrentCard() {
@@ -243,9 +294,23 @@ public class FlashcardsFragment extends Fragment {
     }
 
     private void renderCard() {
-        if (binding == null || cards.isEmpty()) {
+        if (binding == null) {
             return;
         }
+        if (cards.isEmpty()) {
+            binding.cardFlashcard.setVisibility(View.GONE);
+            binding.layoutEmptyFlashcards.setVisibility(View.VISIBLE);
+            binding.layoutCardActions.setVisibility(View.GONE);
+            binding.tvCardCounter.setText(R.string.flashcard_counter_empty);
+            binding.progressFlashcards.setMax(1);
+            binding.progressFlashcards.setProgressCompat(0, true);
+            return;
+        }
+
+        binding.cardFlashcard.setVisibility(View.VISIBLE);
+        binding.layoutEmptyFlashcards.setVisibility(View.GONE);
+        binding.layoutCardActions.setVisibility(View.VISIBLE);
+
         CulturalCard card = cards.get(currentIndex);
         binding.tvCardCounter.setText(
                 getString(R.string.flashcard_counter_format, currentIndex + 1, cards.size()));
@@ -292,6 +357,7 @@ public class FlashcardsFragment extends Fragment {
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(KEY_CATEGORY_ID, selectedCategoryId);
+        outState.putString(KEY_SEARCH_QUERY, searchQuery);
         outState.putInt(KEY_CARD_INDEX, currentIndex);
         outState.putBoolean(KEY_IS_FLIPPED, isFlipped);
     }

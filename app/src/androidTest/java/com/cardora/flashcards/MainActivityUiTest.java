@@ -2,6 +2,8 @@ package com.cardora.flashcards;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -118,5 +120,23 @@ public class MainActivityUiTest {
 
         onView(withId(R.id.chipStatusMastered)).perform(click());
         onView(withId(R.id.tvBookmarksEmpty)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void flashcardsSearchSupportsMatchesEmptyStateAndClearFilters() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.etFlashcardSearch))
+                .perform(replaceText("Omotenashi"), closeSoftKeyboard());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 1"))));
+        onView(withId(R.id.tvFlashcardMain)).check(matches(withText(containsString("Omotenashi"))));
+
+        // Non-matching query shows empty state
+        onView(withId(R.id.etFlashcardSearch))
+                .perform(replaceText("no_such_cultural_term"), closeSoftKeyboard());
+        onView(withId(R.id.layoutEmptyFlashcards)).check(matches(isDisplayed()));
+
+        // Clear filters restores all 42 cards
+        onView(withId(R.id.btnClearFilters)).perform(click());
+        onView(withId(R.id.tvCardCounter)).check(matches(withText(containsString("Card 1 of 42"))));
     }
 }
