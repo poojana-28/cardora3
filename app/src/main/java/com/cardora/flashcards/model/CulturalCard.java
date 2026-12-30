@@ -6,6 +6,7 @@ package com.cardora.flashcards.model;
 public final class CulturalCard {
 
     private final String id;
+    private final String categoryId;
     private final String region;
     private final String category;
     private final String term;
@@ -21,7 +22,20 @@ public final class CulturalCard {
             String pronunciation,
             String meaning,
             String culturalNote) {
+        this(id, "", region, category, term, pronunciation, meaning, culturalNote);
+    }
+
+    public CulturalCard(
+            String id,
+            String categoryId,
+            String region,
+            String category,
+            String term,
+            String pronunciation,
+            String meaning,
+            String culturalNote) {
         this.id = id;
+        this.categoryId = categoryId;
         this.region = region;
         this.category = category;
         this.term = term;
@@ -32,6 +46,10 @@ public final class CulturalCard {
 
     public String getId() {
         return id;
+    }
+
+    public String getCategoryId() {
+        return categoryId;
     }
 
     public String getRegion() {

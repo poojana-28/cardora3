@@ -12,17 +12,16 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.cardora.flashcards.CardoraApplication;
 import com.cardora.flashcards.R;
-import com.cardora.flashcards.data.repository.FlashcardRepository;
+import com.cardora.flashcards.data.repository.QuizRepository;
 import com.cardora.flashcards.databinding.FragmentQuizBinding;
-import com.cardora.flashcards.model.CulturalCard;
-import com.cardora.flashcards.model.CultureDeck;
+import com.cardora.flashcards.model.QuizQuestion;
 import com.cardora.flashcards.ui.main.MainViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Cultural Quiz destination testing knowledge of cultural terms across decks.
+ * Cultural Quiz destination backed by SQLite quiz questions and persistent score tracking.
  */
 public class QuizFragment extends Fragment {
 
@@ -32,7 +31,7 @@ public class QuizFragment extends Fragment {
 
     private FragmentQuizBinding binding;
     private MainViewModel mainViewModel;
-    private final List<CulturalCard> allCards = new ArrayList<>();
+    private final List<QuizQuestion> questions = new ArrayList<>();
     private int questionIndex = 0;
     private boolean answered = false;
     private boolean lastCorrect = false;
@@ -60,19 +59,17 @@ public class QuizFragment extends Fragment {
         binding.quizHeader.tvSectionTitle.setText(R.string.quiz_title);
         binding.quizHeader.tvSectionSubtitle.setText(R.string.quiz_subtitle);
 
-        FlashcardRepository repository =
-                ((CardoraApplication) requireActivity().getApplication()).getFlashcardRepository();
-        allCards.clear();
-        for (CultureDeck deck : repository.getAllDecks()) {
-            allCards.addAll(deck.getCards());
-        }
+        QuizRepository quizRepository =
+                ((CardoraApplication) requireActivity().getApplication()).getQuizRepository();
+        questions.clear();
+        questions.addAll(quizRepository.getAllQuestions());
 
         mainViewModel.getQuizCorrectCount().observe(getViewLifecycleOwner(), correct -> updateScore());
         mainViewModel.getQuizAttemptedCount().observe(getViewLifecycleOwner(), attempted -> updateScore());
 
         binding.btnNextQuestion.setOnClickListener(v -> {
-            if (!allCards.isEmpty()) {
-                questionIndex = (questionIndex + 1) % allCards.size();
+            if (!questions.isEmpty()) {
+                questionIndex = (questionIndex + 1) % questions.size();
                 answered = false;
                 renderQuestion();
             }
@@ -94,29 +91,22 @@ public class QuizFragment extends Fragment {
     }
 
     private void renderQuestion() {
-        if (binding == null || allCards.size() < 3) {
+        if (binding == null || questions.isEmpty()) {
             return;
         }
-        CulturalCard target = allCards.get(questionIndex % allCards.size());
-        CulturalCard distractor1 = allCards.get((questionIndex + 1) % allCards.size());
-        CulturalCard distractor2 = allCards.get((questionIndex + 2) % allCards.size());
+        QuizQuestion question = questions.get(questionIndex % questions.size());
 
-        binding.tvQuizQuestion.setText(
-                getString(R.string.quiz_question_format, target.getTerm(), target.getRegion()));
+        binding.tvQuizQuestion.setText(question.getQuestionText());
+        binding.btnOption1.setText(question.getOptionA());
+        binding.btnOption2.setText(question.getOptionB());
+        binding.btnOption3.setText(question.getOptionC());
 
-        int correctSlot = questionIndex % 3;
-        String[] options = new String[3];
-        options[correctSlot] = target.getMeaning();
-        options[(correctSlot + 1) % 3] = distractor1.getMeaning();
-        options[(correctSlot + 2) % 3] = distractor2.getMeaning();
-
-        binding.btnOption1.setText(options[0]);
-        binding.btnOption2.setText(options[1]);
-        binding.btnOption3.setText(options[2]);
-
-        binding.btnOption1.setOnClickListener(v -> handleAnswer(0 == correctSlot));
-        binding.btnOption2.setOnClickListener(v -> handleAnswer(1 == correctSlot));
-        binding.btnOption3.setOnClickListener(v -> handleAnswer(2 == correctSlot));
+        binding.btnOption1.setOnClickListener(
+                v -> handleAnswer(question.getCategoryId(), 0 == question.getCorrectOptionIndex()));
+        binding.btnOption2.setOnClickListener(
+                v -> handleAnswer(question.getCategoryId(), 1 == question.getCorrectOptionIndex()));
+        binding.btnOption3.setOnClickListener(
+                v -> handleAnswer(question.getCategoryId(), 2 == question.getCorrectOptionIndex()));
 
         binding.btnOption1.setEnabled(!answered);
         binding.btnOption2.setEnabled(!answered);
@@ -131,13 +121,13 @@ public class QuizFragment extends Fragment {
         }
     }
 
-    private void handleAnswer(boolean isCorrect) {
+    private void handleAnswer(String categoryId, boolean isCorrect) {
         if (answered) {
             return;
         }
         answered = true;
         lastCorrect = isCorrect;
-        mainViewModel.recordQuizAnswer(isCorrect);
+        mainViewModel.recordQuizAnswer(categoryId, isCorrect);
         renderQuestion();
     }
 

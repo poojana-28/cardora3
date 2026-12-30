@@ -1,0 +1,157 @@
+package com.cardora.flashcards;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import android.content.Context;
+
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import com.cardora.flashcards.data.db.CardoraContract;
+import com.cardora.flashcards.data.db.CardoraDbHelper;
+import com.cardora.flashcards.data.repository.FlashcardRepository;
+import com.cardora.flashcards.data.repository.ProgressRepository;
+import com.cardora.flashcards.data.repository.QuizRepository;
+import com.cardora.flashcards.model.Achievement;
+import com.cardora.flashcards.model.Category;
+import com.cardora.flashcards.model.CulturalCard;
+import com.cardora.flashcards.model.QuizQuestion;
+import com.cardora.flashcards.model.QuizScore;
+import com.cardora.flashcards.model.StudyProgress;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import java.util.List;
+
+/**
+ * Instrumentation tests verifying SQLite initialization, CRUD operations across all 7 tables,
+ * and offline persistence.
+ */
+@RunWith(AndroidJUnit4.class)
+public class CardoraDatabaseTest {
+
+    private Context context;
+    private CardoraDbHelper dbHelper;
+    private FlashcardRepository flashcardRepo;
+    private QuizRepository quizRepo;
+    private ProgressRepository progressRepo;
+
+    @Before
+    public void setUp() {
+        context = ApplicationProvider.getApplicationContext();
+        context.deleteDatabase(CardoraContract.DATABASE_NAME);
+        dbHelper = new CardoraDbHelper(context);
+        flashcardRepo = new FlashcardRepository(dbHelper);
+        quizRepo = new QuizRepository(dbHelper);
+        progressRepo = new ProgressRepository(dbHelper);
+    }
+
+    @After
+    public void tearDown() {
+        dbHelper.close();
+        context.deleteDatabase(CardoraContract.DATABASE_NAME);
+    }
+
+    @Test
+    public void databaseInitializesWithSeededOfflineData() {
+        assertFalse(flashcardRepo.getAllCategories().isEmpty());
+        assertFalse(flashcardRepo.getAllFlashcards().isEmpty());
+        assertFalse(quizRepo.getAllQuestions().isEmpty());
+        assertFalse(progressRepo.getAllAchievements().isEmpty());
+    }
+
+    @Test
+    public void categoriesAndFlashcardsCrudWorksAndPersists() {
+        Category category = new Category(
+                "cat-test", "Andean Heritage", "South America", "Mountain traditions");
+        assertTrue(flashcardRepo.insertCategory(category));
+
+        Category loaded = flashcardRepo.getCategoryById("cat-test");
+        assertNotNull(loaded);
+        assertEquals("Andean Heritage", loaded.getTitle());
+
+        Category updated = new Category(
+                "cat-test", "Andean Textiles & Heritage", "South America", "Weaving & customs");
+        assertEquals(1, flashcardRepo.updateCategory(updated));
+        assertEquals("Andean Textiles & Heritage",
+                flashcardRepo.getCategoryById("cat-test").getTitle());
+
+        CulturalCard card = new CulturalCard(
+                "card-test", "cat-test", "Peru", "Community",
+                "Ayni", "eye-nee", "Sacred reciprocity", "Mutual aid in Andean communities");
+        assertTrue(flashcardRepo.insertFlashcard(card));
+        assertEquals(1, flashcardRepo.getFlashcardsByCategory("cat-test").size());
+
+        CulturalCard updatedCard = new CulturalCard(
+                "card-test", "cat-test", "Peru", "Community",
+                "Ayni", "eye-nee", "Today for you, tomorrow for me", "Reciprocity principle");
+        assertEquals(1, flashcardRepo.updateFlashcard(updatedCard));
+        assertEquals("Today for you, tomorrow for me",
+                flashcardRepo.getFlashcardById("card-test").getMeaning());
+
+        assertEquals(1, flashcardRepo.deleteFlashcard("card-test"));
+        assertNull(flashcardRepo.getFlashcardById("card-test"));
+        assertEquals(1, flashcardRepo.deleteCategory("cat-test"));
+        assertNull(flashcardRepo.getCategoryById("cat-test"));
+    }
+
+    @Test
+    public void bookmarksCrudWorks() {
+        assertFalse(flashcardRepo.isBookmarked("jp-1"));
+        assertTrue(flashcardRepo.toggleBookmark("jp-1"));
+        assertTrue(flashcardRepo.isBookmarked("jp-1"));
+        assertEquals(1, flashcardRepo.getAllBookmarks().size());
+
+        assertFalse(flashcardRepo.toggleBookmark("jp-1"));
+        assertFalse(flashcardRepo.isBookmarked("jp-1"));
+        assertTrue(flashcardRepo.getAllBookmarks().isEmpty());
+    }
+
+    @Test
+    public void quizQuestionsAndScoresCrudWorks() {
+        QuizQuestion question = new QuizQuestion(
+                "q-test", "deck-japan", "What is Ikigai?",
+                "Reason for being", "Tea bowl", "Winter festival", 0);
+        assertTrue(quizRepo.insertQuestion(question));
+
+        QuizQuestion updated = new QuizQuestion(
+                "q-test", "deck-japan", "What does Ikigai mean?",
+                "Reason for being", "Tea bowl", "Winter festival", 0);
+        assertEquals(1, quizRepo.updateQuestion(updated));
+        assertTrue(quizRepo.getQuestionsByCategory("deck-japan").size() >= 2);
+
+        long scoreId = quizRepo.recordScore("deck-japan", 2, 3);
+        assertTrue(scoreId > 0);
+        List<QuizScore> scores = quizRepo.getAllScores();
+        assertEquals(1, scores.size());
+        assertEquals(2, quizRepo.getTotalCorrectAnswers());
+
+        assertEquals(1, quizRepo.deleteScore(scoreId));
+        assertEquals(1, quizRepo.deleteQuestion("q-test"));
+    }
+
+    @Test
+    public void progressAndAchievementsCrudWorks() {
+        StudyProgress first = progressRepo.recordCardReview("jp-1", false);
+        assertEquals(1, first.getTimesReviewed());
+        assertFalse(first.isMastered());
+
+        StudyProgress second = progressRepo.recordCardReview("jp-1", true);
+        assertEquals(2, second.getTimesReviewed());
+        assertTrue(second.isMastered());
+
+        Achievement ach = progressRepo.incrementAchievementProgress("ach-first-flip", 1);
+        assertNotNull(ach);
+        assertTrue(ach.isUnlocked());
+
+        assertEquals(1, progressRepo.deleteProgress("jp-1"));
+        assertNull(progressRepo.getProgressForCard("jp-1"));
+    }
+}

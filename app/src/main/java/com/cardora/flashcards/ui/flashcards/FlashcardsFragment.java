@@ -70,8 +70,8 @@ public class FlashcardsFragment extends Fragment {
 
         View.OnClickListener flipListener = v -> {
             isFlipped = !isFlipped;
-            if (isFlipped) {
-                mainViewModel.incrementCardsReviewed();
+            if (isFlipped && !cards.isEmpty()) {
+                mainViewModel.recordCardReviewed(cards.get(currentIndex).getId());
             }
             renderCard();
         };

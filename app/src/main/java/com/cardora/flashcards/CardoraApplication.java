@@ -4,25 +4,40 @@ import android.app.Application;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
+import com.cardora.flashcards.data.db.CardoraDbHelper;
 import com.cardora.flashcards.data.repository.FlashcardRepository;
+import com.cardora.flashcards.data.repository.ProgressRepository;
+import com.cardora.flashcards.data.repository.QuizRepository;
 
 /**
  * Application entry point for Cardora Cultural Flashcards.
- * Enforces consistent light-theme styling with the purple, indigo, and lavender palette
- * and initializes core app-level dependencies.
+ * Enforces consistent light-theme styling and initializes offline SQLite repositories.
  */
 public class CardoraApplication extends Application {
 
     private FlashcardRepository flashcardRepository;
+    private QuizRepository quizRepository;
+    private ProgressRepository progressRepository;
 
     @Override
     public void onCreate() {
         super.onCreate();
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        flashcardRepository = new FlashcardRepository();
+        CardoraDbHelper dbHelper = CardoraDbHelper.getInstance(this);
+        flashcardRepository = new FlashcardRepository(dbHelper);
+        quizRepository = new QuizRepository(dbHelper);
+        progressRepository = new ProgressRepository(dbHelper);
     }
 
     public FlashcardRepository getFlashcardRepository() {
         return flashcardRepository;
+    }
+
+    public QuizRepository getQuizRepository() {
+        return quizRepository;
+    }
+
+    public ProgressRepository getProgressRepository() {
+        return progressRepository;
     }
 }

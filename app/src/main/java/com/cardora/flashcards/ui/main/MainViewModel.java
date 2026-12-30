@@ -1,16 +1,25 @@
 package com.cardora.flashcards.ui.main;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
+import com.cardora.flashcards.CardoraApplication;
 import com.cardora.flashcards.R;
+import com.cardora.flashcards.data.repository.ProgressRepository;
+import com.cardora.flashcards.data.repository.QuizRepository;
 
 /**
  * Shared ViewModel managing app-wide navigation requests, selected deck,
- * and learner progress state across Cardora's bottom-navigation destinations.
+ * and offline-persisted learner progress state across Cardora's destinations.
  */
-public class MainViewModel extends ViewModel {
+public class MainViewModel extends AndroidViewModel {
+
+    private final ProgressRepository progressRepository;
+    private final QuizRepository quizRepository;
 
     private final MutableLiveData<Integer> selectedTabId = new MutableLiveData<>(R.id.nav_home);
     private final MutableLiveData<String> selectedDeckId = new MutableLiveData<>();
@@ -18,6 +27,16 @@ public class MainViewModel extends ViewModel {
     private final MutableLiveData<Integer> quizCorrectCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> quizAttemptedCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> streakDays = new MutableLiveData<>(1);
+
+    public MainViewModel(@NonNull Application application) {
+        super(application);
+        CardoraApplication app = (CardoraApplication) application;
+        this.progressRepository = app.getProgressRepository();
+        this.quizRepository = app.getQuizRepository();
+
+        cardsReviewedCount.setValue(progressRepository.getTotalReviewedCount());
+        quizCorrectCount.setValue(quizRepository.getTotalCorrectAnswers());
+    }
 
     public LiveData<Integer> getSelectedTabId() {
         return selectedTabId;
@@ -43,9 +62,10 @@ public class MainViewModel extends ViewModel {
         return cardsReviewedCount;
     }
 
-    public void incrementCardsReviewed() {
-        Integer current = cardsReviewedCount.getValue();
-        cardsReviewedCount.setValue((current != null ? current : 0) + 1);
+    public void recordCardReviewed(String cardId) {
+        progressRepository.recordCardReview(cardId, false);
+        progressRepository.incrementAchievementProgress("ach-first-flip", 1);
+        cardsReviewedCount.setValue(progressRepository.getTotalReviewedCount());
     }
 
     public LiveData<Integer> getQuizCorrectCount() {
@@ -56,13 +76,14 @@ public class MainViewModel extends ViewModel {
         return quizAttemptedCount;
     }
 
-    public void recordQuizAnswer(boolean isCorrect) {
+    public void recordQuizAnswer(String categoryId, boolean isCorrect) {
         Integer attempted = quizAttemptedCount.getValue();
         quizAttemptedCount.setValue((attempted != null ? attempted : 0) + 1);
+        quizRepository.recordScore(categoryId, isCorrect ? 1 : 0, 1);
         if (isCorrect) {
-            Integer correct = quizCorrectCount.getValue();
-            quizCorrectCount.setValue((correct != null ? correct : 0) + 1);
+            progressRepository.incrementAchievementProgress("ach-quiz-starter", 1);
         }
+        quizCorrectCount.setValue(quizRepository.getTotalCorrectAnswers());
     }
 
     public LiveData<Integer> getStreakDays() {

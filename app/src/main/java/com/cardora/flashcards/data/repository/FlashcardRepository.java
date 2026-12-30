@@ -1,92 +1,261 @@
 package com.cardora.flashcards.data.repository;
 
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.cardora.flashcards.data.db.CardoraContract.BookmarkEntry;
+import com.cardora.flashcards.data.db.CardoraContract.CategoryEntry;
+import com.cardora.flashcards.data.db.CardoraContract.FlashcardEntry;
+import com.cardora.flashcards.data.db.CardoraDbHelper;
+import com.cardora.flashcards.model.Bookmark;
+import com.cardora.flashcards.model.Category;
 import com.cardora.flashcards.model.CulturalCard;
 import com.cardora.flashcards.model.CultureDeck;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
- * Repository providing cultural flashcard decks.
- * Structured to support future Room/network data sources without changing callers.
+ * SQLite-backed repository for Categories, Flashcards, and Bookmarks.
  */
 public class FlashcardRepository {
 
-    private final List<CultureDeck> decks;
+    private final CardoraDbHelper dbHelper;
 
-    public FlashcardRepository() {
-        this.decks = createSeedDecks();
+    public FlashcardRepository(Context context) {
+        this(CardoraDbHelper.getInstance(context));
     }
 
-    public List<CultureDeck> getAllDecks() {
-        return Collections.unmodifiableList(decks);
+    public FlashcardRepository(CardoraDbHelper dbHelper) {
+        this.dbHelper = dbHelper;
     }
 
-    public CulturalCard getFeaturedCard() {
-        if (!decks.isEmpty() && !decks.get(0).getCards().isEmpty()) {
-            return decks.get(0).getCards().get(0);
+    // ---- Categories CRUD ----
+
+    public boolean insertCategory(Category category) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(CategoryEntry.COL_ID, category.getId());
+        cv.put(CategoryEntry.COL_TITLE, category.getTitle());
+        cv.put(CategoryEntry.COL_REGION, category.getRegion());
+        cv.put(CategoryEntry.COL_DESCRIPTION, category.getDescription());
+        return db.insertWithOnConflict(
+                CategoryEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE) != -1;
+    }
+
+    public List<Category> getAllCategories() {
+        List<Category> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                CategoryEntry.TABLE_NAME, null, null, null, null, null,
+                CategoryEntry.COL_TITLE + " ASC")) {
+            while (cursor.moveToNext()) {
+                result.add(readCategory(cursor));
+            }
+        }
+        return result;
+    }
+
+    public Category getCategoryById(String categoryId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                CategoryEntry.TABLE_NAME, null,
+                CategoryEntry.COL_ID + " = ?", new String[]{categoryId},
+                null, null, null)) {
+            if (cursor.moveToFirst()) {
+                return readCategory(cursor);
+            }
         }
         return null;
     }
 
-    private List<CultureDeck> createSeedDecks() {
-        List<CultureDeck> seed = new ArrayList<>();
+    public int updateCategory(Category category) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(CategoryEntry.COL_TITLE, category.getTitle());
+        cv.put(CategoryEntry.COL_REGION, category.getRegion());
+        cv.put(CategoryEntry.COL_DESCRIPTION, category.getDescription());
+        return db.update(CategoryEntry.TABLE_NAME, cv,
+                CategoryEntry.COL_ID + " = ?", new String[]{category.getId()});
+    }
 
-        List<CulturalCard> japanCards = new ArrayList<>();
-        japanCards.add(new CulturalCard(
-                "jp-1",
-                "Japan",
-                "Etiquette",
-                "Omotenashi (おもてなし)",
-                "oh-moh-teh-nah-shee",
-                "Wholehearted hospitality—anticipating a guest's needs without expecting anything in return.",
-                "Deeply rooted in Japanese tea ceremony traditions."
-        ));
-        seed.add(new CultureDeck(
-                "deck-japan",
-                "Japanese Etiquette",
-                "East Asia",
-                "Core concepts of hospitality, respect, and seasonal mindfulness.",
-                japanCards
-        ));
+    public int deleteCategory(String categoryId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.delete(CategoryEntry.TABLE_NAME,
+                CategoryEntry.COL_ID + " = ?", new String[]{categoryId});
+    }
 
-        List<CulturalCard> nordicCards = new ArrayList<>();
-        nordicCards.add(new CulturalCard(
-                "dk-1",
-                "Denmark",
-                "Lifestyle",
-                "Hygge",
-                "hoo-gah",
-                "A quality of coziness and comfortable conviviality that engenders contentment.",
-                "Often shared over warm drinks and candlelight during long winters."
-        ));
-        seed.add(new CultureDeck(
-                "deck-nordic",
-                "Nordic Traditions",
-                "Northern Europe",
-                "Everyday customs centered on warmth, balance, and community.",
-                nordicCards
-        ));
+    // ---- Flashcards CRUD ----
 
-        List<CulturalCard> southAfricaCards = new ArrayList<>();
-        southAfricaCards.add(new CulturalCard(
-                "za-1",
-                "South Africa",
-                "Philosophy",
-                "Ubuntu",
-                "oo-boon-too",
-                "I am because we are—a universal bond of sharing that connects all humanity.",
-                "Derived from Nguni Bantu philosophy emphasizing compassion and community."
-        ));
-        seed.add(new CultureDeck(
-                "deck-ubuntu",
-                "Global Philosophies",
-                "Africa",
-                "Proverbs and guiding values passed down across generations.",
-                southAfricaCards
-        ));
+    public boolean insertFlashcard(CulturalCard card) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = toFlashcardValues(card);
+        return db.insertWithOnConflict(
+                FlashcardEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE) != -1;
+    }
 
-        return seed;
+    public List<CulturalCard> getAllFlashcards() {
+        List<CulturalCard> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                FlashcardEntry.TABLE_NAME, null, null, null, null, null, null)) {
+            while (cursor.moveToNext()) {
+                result.add(readFlashcard(cursor));
+            }
+        }
+        return result;
+    }
+
+    public List<CulturalCard> getFlashcardsByCategory(String categoryId) {
+        List<CulturalCard> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                FlashcardEntry.TABLE_NAME, null,
+                FlashcardEntry.COL_CATEGORY_ID + " = ?", new String[]{categoryId},
+                null, null, null)) {
+            while (cursor.moveToNext()) {
+                result.add(readFlashcard(cursor));
+            }
+        }
+        return result;
+    }
+
+    public CulturalCard getFlashcardById(String cardId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                FlashcardEntry.TABLE_NAME, null,
+                FlashcardEntry.COL_ID + " = ?", new String[]{cardId},
+                null, null, null)) {
+            if (cursor.moveToFirst()) {
+                return readFlashcard(cursor);
+            }
+        }
+        return null;
+    }
+
+    public int updateFlashcard(CulturalCard card) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = toFlashcardValues(card);
+        return db.update(FlashcardEntry.TABLE_NAME, cv,
+                FlashcardEntry.COL_ID + " = ?", new String[]{card.getId()});
+    }
+
+    public int deleteFlashcard(String cardId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.delete(FlashcardEntry.TABLE_NAME,
+                FlashcardEntry.COL_ID + " = ?", new String[]{cardId});
+    }
+
+    // ---- Bookmarks CRUD ----
+
+    public long addBookmark(String cardId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(BookmarkEntry.COL_CARD_ID, cardId);
+        cv.put(BookmarkEntry.COL_CREATED_AT, System.currentTimeMillis());
+        return db.insertWithOnConflict(
+                BookmarkEntry.TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    public int removeBookmark(String cardId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.delete(BookmarkEntry.TABLE_NAME,
+                BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId});
+    }
+
+    public boolean isBookmarked(String cardId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                BookmarkEntry.TABLE_NAME, new String[]{BookmarkEntry._ID},
+                BookmarkEntry.COL_CARD_ID + " = ?", new String[]{cardId},
+                null, null, null)) {
+            return cursor.moveToFirst();
+        }
+    }
+
+    public boolean toggleBookmark(String cardId) {
+        if (isBookmarked(cardId)) {
+            removeBookmark(cardId);
+            return false;
+        } else {
+            addBookmark(cardId);
+            return true;
+        }
+    }
+
+    public List<Bookmark> getAllBookmarks() {
+        List<Bookmark> result = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                BookmarkEntry.TABLE_NAME, null, null, null, null, null,
+                BookmarkEntry.COL_CREATED_AT + " DESC")) {
+            while (cursor.moveToNext()) {
+                result.add(new Bookmark(
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BookmarkEntry._ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BookmarkEntry.COL_CARD_ID)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BookmarkEntry.COL_CREATED_AT))
+                ));
+            }
+        }
+        return result;
+    }
+
+    // ---- Deck Helpers ----
+
+    public List<CultureDeck> getAllDecks() {
+        List<CultureDeck> decks = new ArrayList<>();
+        for (Category category : getAllCategories()) {
+            List<CulturalCard> cards = getFlashcardsByCategory(category.getId());
+            decks.add(new CultureDeck(
+                    category.getId(),
+                    category.getTitle(),
+                    category.getRegion(),
+                    category.getDescription(),
+                    cards
+            ));
+        }
+        return decks;
+    }
+
+    public CulturalCard getFeaturedCard() {
+        List<CulturalCard> all = getAllFlashcards();
+        return all.isEmpty() ? null : all.get(0);
+    }
+
+    private ContentValues toFlashcardValues(CulturalCard card) {
+        ContentValues cv = new ContentValues();
+        cv.put(FlashcardEntry.COL_ID, card.getId());
+        cv.put(FlashcardEntry.COL_CATEGORY_ID, card.getCategoryId());
+        cv.put(FlashcardEntry.COL_REGION, card.getRegion());
+        cv.put(FlashcardEntry.COL_CATEGORY_NAME, card.getCategory());
+        cv.put(FlashcardEntry.COL_TERM, card.getTerm());
+        cv.put(FlashcardEntry.COL_PRONUNCIATION, card.getPronunciation());
+        cv.put(FlashcardEntry.COL_MEANING, card.getMeaning());
+        cv.put(FlashcardEntry.COL_CULTURAL_NOTE, card.getCulturalNote());
+        return cv;
+    }
+
+    private Category readCategory(Cursor cursor) {
+        return new Category(
+                cursor.getString(cursor.getColumnIndexOrThrow(CategoryEntry.COL_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(CategoryEntry.COL_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(CategoryEntry.COL_REGION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(CategoryEntry.COL_DESCRIPTION))
+        );
+    }
+
+    private CulturalCard readFlashcard(Cursor cursor) {
+        return new CulturalCard(
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_CATEGORY_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_REGION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_CATEGORY_NAME)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_TERM)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_PRONUNCIATION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_MEANING)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardEntry.COL_CULTURAL_NOTE))
+        );
     }
 }
